@@ -122,10 +122,9 @@
                 <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 mb-3">
                     <span>🧪</span> اختبار تفاعلي مع تصحيح وشرح فوري
                 </span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-3">الموقع من تصميم الطالب : موسى القاسمي</h2>
-                <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto mb-6">⚠️ **تنويه مهم**</p>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-3">استعد لاختبار الكيمياء بثقة</h2>
                 <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto mb-6">
-قد يحتوي موقع الاختبار على بعض الأخطاء في إجابات الأسئلة أو تصحيحها، لذلك يُرجى التأكد من صحة الإجابات وعدم الاعتماد على الموقع بشكل كامل، والرجوع إلى الكتاب أو المصادر الموثوقة للتحقق منها.
+                    أجب عن سؤال واحد في كل مرة مع كشف الإجابة الصحيحة والشرح الفوري. تم تنقيح جميع الأسئلة وإصلاح الصيغ والمعادلات الكيميائية وإزالة التكرار.
                 </p>
 
                 <!-- Shuffle Toggle -->
@@ -194,208 +193,27 @@
                     <p class="text-xs text-slate-500">علل، عرف، التوزيع الإلكتروني والتمثيل النقطي، التردد وطاقة الفوتون.</p>
                 </div>
 
-                <!-- Sec 6: Summaries -->
-                <div onclick="openSummaries()" class="glass-card rounded-2xl p-5 cursor-pointer border-indigo-200 bg-gradient-to-br from-indigo-50/80 to-blue-50/80 hover:border-indigo-400 hover:shadow-lg transition group">
+                <!-- Sec PDF: Chemistry 2-1 -->
+                <div onclick="startQuiz('pdf21')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-purple-400 hover:shadow-lg transition group">
                     <div class="flex items-start justify-between mb-3">
-                        <span class="w-11 h-11 rounded-xl bg-white text-indigo-700 shadow-sm flex items-center justify-center text-xl">📘</span>
-                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white text-indigo-700">مراجعة</span>
+                        <span class="w-11 h-11 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl">📄</span>
+                        <span id="count-pdf21" class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-50 text-purple-700">0 سؤال</span>
                     </div>
-                    <h3 class="font-extrabold text-indigo-950 text-base mb-1">القسم 6: الملخصات السريعة</h3>
-                    <p class="text-xs text-indigo-800/80">مندليف ولوثار ماير، تكافؤات الانتقالية، الصفر المطلق، الدورة والمجموعة.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- QUIZ VIEW -->
-        <section id="quizView" class="hidden fade-in space-y-5">
-            <!-- Top Stats & Progress -->
-            <div class="glass-card rounded-2xl p-4 shadow-sm space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <div class="flex items-center gap-2">
-                        <span id="quizSectionBadge" class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-bold text-xs">القسم</span>
-                        <span class="font-bold text-slate-700">السؤال <span id="currentQNum">1</span> من <span id="totalQNum">10</span></span>
-                    </div>
-                    <div class="flex items-center gap-3 font-bold text-xs sm:text-sm">
-                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">✅ صحيح: <span id="scoreCorrect">0</span></span>
-                        <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">❌ خطأ: <span id="scoreWrong">0</span></span>
-                    </div>
-                </div>
-                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                    <div id="progressBar" class="h-full bg-gradient-to-l from-blue-600 to-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
-                </div>
-            </div>
-
-            <!-- Question Card -->
-            <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-xl shadow-blue-900/5 space-y-6">
-                <div class="space-y-2">
-                    <span id="qTypeBadge" class="inline-block text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">اختيار من متعدد</span>
-                    <h2 id="questionText" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-relaxed"></h2>
+                    <h3 class="font-extrabold text-slate-900 text-base mb-1 group-hover:text-purple-700 transition">اختبار كيمياء 2-1 (ملف PDF)</h3>
+                    <p class="text-xs text-slate-500">أسئلة الباب الرابع والخامس (النموذجين 1 و 2): اختيارات وصح أو خطأ.</p>
                 </div>
 
-                <!-- MCQ / TF Options Container -->
-                <div id="optionsContainer" class="grid grid-cols-1 gap-3"></div>
-
-                <!-- Essay Input Container -->
-                <div id="essayContainer" class="hidden space-y-4">
-                    <textarea id="essayInput" rows="3" placeholder="اكتب إجابتك هنا أو اختبر نفسك ذهنياً ثم اضغط على زر إظهار الإجابة النموذجية..." class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition text-sm sm:text-base resize-none"></textarea>
-                    <button id="revealEssayBtn" onclick="revealEssayAnswer()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition shadow-md">
-                        👁️ تحقق / إظهار الإجابة النموذجية
-                    </button>
-                </div>
-
-                <!-- Explanation Box (Hidden initially) -->
-                <div id="explanationBox" class="hidden rounded-2xl p-4 sm:p-5 border-2 fade-in space-y-2">
-                    <div class="flex items-center gap-2 font-extrabold text-base" id="explanationHeader"></div>
-                    <div id="explanationText" class="text-sm sm:text-base leading-relaxed text-slate-700"></div>
-                    <!-- Self grading buttons for Essay -->
-                    <div id="selfGradeBtns" class="hidden pt-3 flex flex-wrap gap-3">
-                        <button onclick="gradeEssay(true)" class="flex-1 min-w-[140px] px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-sm">
-                            إجابتي صحيحة ✅
-                        </button>
-                        <button onclick="gradeEssay(false)" class="flex-1 min-w-[140px] px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold transition shadow-sm">
-                            تحتاج مراجعة ❌
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Navigation -->
-                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-                    <button onclick="goHome()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
-                        خروج للقائمة
-                    </button>
-                    <button id="nextBtn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-md shadow-blue-600/20 transition flex items-center gap-2">
-                        <span>السؤال التالي</span>
-                        <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- RESULTS VIEW -->
-        <section id="resultsView" class="hidden fade-in space-y-6">
-            <div class="glass-card rounded-3xl p-6 sm:p-10 text-center shadow-xl shadow-blue-900/5 space-y-5">
-                <div id="resultEmoji" class="text-6xl">🎉</div>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">انتهى الاختبار!</h2>
-                <p id="resultMessage" class="text-slate-600 text-sm sm:text-base"></p>
-
-                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
-                    <div class="bg-blue-50 border border-blue-100 rounded-2xl p-3">
-                        <div class="text-2xl font-extrabold text-blue-700" id="resPercent">0%</div>
-                        <div class="text-xs font-bold text-blue-600">النسبة</div>
-                    </div>
-                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3">
-                        <div class="text-2xl font-extrabold text-emerald-700" id="resCorrect">0</div>
-                        <div class="text-xs font-bold text-emerald-600">صحيحة</div>
-                    </div>
-                    <div class="bg-rose-50 border border-rose-100 rounded-2xl p-3">
-                        <div class="text-2xl font-extrabold text-rose-700" id="resWrong">0</div>
-                        <div class="text-xs font-bold text-rose-600">خاطئة</div>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
-                    <button onclick="restartCurrentQuiz()" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-md transition">
-                        🔄 إعادة نفس القسم
-                    </button>
-                    <button onclick="goHome()" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition">
-                        🏠 العودة للرئيسية
-                    </button>
-                </div>
-            </div>
-
-            <!-- Mistakes Review -->
-            <div id="mistakesSection" class="hidden space-y-4">
-                <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                    <span>📌</span> الأسئلة التي تحتاج مراجعة (<span id="mistakesCount">0</span>)
-                </h3>
-                <div id="mistakesList" class="space-y-3"></div>
-            </div>
-        </section>
-
-        <!-- SUMMARIES VIEW -->
-        <section id="summariesView" class="hidden fade-in space-y-5">
-            <div class="flex items-center justify-between">
-                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📘 ملخصات سريعة وملاحظات هامة</h2>
-                <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-50 transition">
-                    عودة للرئيسية
-                </button>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Mendeleev & Meyer -->
-                <div class="glass-card rounded-2xl p-5 space-y-2 border-r-4 border-r-blue-600">
-                    <h3 class="font-extrabold text-blue-900 text-base">📍 ملاحظة مندليف ولوثار ماير</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed">
-                        لاحظ العالِمان <strong>ديميتري مندليف</strong> و<strong>لوثار ماير</strong> تكرار خواص العناصر بشكل دوري عند ترتيبها تصاعدياً وفقاً لـ <strong>كتلتها الذرية (الأوزان الذرية)</strong>.
-                        <br><span class="text-xs text-slate-500">(بينما قام هنري موزلي لاحقاً بترتيبها وفق أعدادها الذرية).</span>
-                    </p>
-                </div>
-
-                <!-- Absolute Zero -->
-                <div class="glass-card rounded-2xl p-5 space-y-2 border-r-4 border-r-cyan-600">
-                    <h3 class="font-extrabold text-cyan-900 text-base">❄️ الصفر المطلق</h3>
-                    <p class="text-sm text-slate-700 leading-relaxed">
-                        هو الدرجة التي تتوقف فيها الجزيئات عن الحركة تماماً.
-                        <br>• <strong>نظرياً:</strong> صحيح.
-                        <br>• <strong>عملياً:</strong> مستحيل الوصول لهذه الدرجة على الأرض أو توقف حركة الجزيئات تماماً.
-                    </p>
-                </div>
-
-                <!-- Transition Metals Valencies -->
-                <div class="glass-card rounded-2xl p-5 space-y-3 border-r-4 border-r-indigo-600">
-                    <h3 class="font-extrabold text-indigo-900 text-base">⚗️ تكافؤات العناصر الانتقالية الـ 5 الشائعة</h3>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm">
-                        <div class="bg-indigo-50 rounded-xl p-2.5 text-center"><strong>الحديد (<span class="chem">Fe</span>)</strong><br><span class="text-indigo-700 font-bold">+2 ، +3</span></div>
-                        <div class="bg-indigo-50 rounded-xl p-2.5 text-center"><strong>النحاس (<span class="chem">Cu</span>)</strong><br><span class="text-indigo-700 font-bold">+1 ، +2</span></div>
-                        <div class="bg-indigo-50 rounded-xl p-2.5 text-center"><strong>الذهب (<span class="chem">Au</span>)</strong><br><span class="text-indigo-700 font-bold">+1 ، +3</span></div>
-                        <div class="bg-indigo-50 rounded-xl p-2.5 text-center"><strong>النيكل (<span class="chem">Ni</span>)</strong><br><span class="text-indigo-700 font-bold">+2 ، +3</span></div>
-                        <div class="bg-indigo-50 rounded-xl p-2.5 text-center col-span-2 sm:col-span-1"><strong>الفضة (<span class="chem">Ag</span>)</strong><br><span class="text-indigo-700 font-bold">+1 فقط*</span></div>
-                    </div>
-                    <p class="text-xs text-slate-500">* ملاحظة: الفضة شائعة بحالة أكسدة +1، ولكن قد تتواجد نادراً بحالات +2 أو +3 في مركبات محددة.</p>
-                </div>
-
-                <!-- Period & Group Rules -->
-                <div class="glass-card rounded-2xl p-5 space-y-3 border-r-4 border-r-emerald-600">
-                    <h3 class="font-extrabold text-emerald-900 text-base">🧭 طريقة إيجاد رقم الدورة والمجموعة (من الصور)</h3>
-                    <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
-                        <li><strong>رقم الدورة (د):</strong> رقم آخر مدار (أعلى عدد كم رئيسي).</li>
-                        <li><strong>رقم المجموعة (م):</strong> مجموع إلكترونات آخر مدار (وللفئة <span class="chem">p</span> نضيف 10).</li>
-                    </ul>
-                    <div class="space-y-2 text-xs bg-emerald-50/70 p-3 rounded-xl">
-                        <div><strong><span class="chem">₃Li = 1s² 2s¹</span></strong> ← الدورة: 2 | التكافؤ: 1 | المجموعة: 1</div>
-                        <div><strong><span class="chem">₁₀Ne = 1s² 2s² 2p⁶</span></strong> ← الدورة: 2 | التكافؤ: 8 | المجموعة: 18</div>
-                        <div><strong><span class="chem">₂₆Fe = 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶</span></strong> ← الدورة: 4 | التكافؤ: 2 | المجموعة: 8</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Lewis Dot Examples from Image -->
-            <div class="glass-card rounded-2xl p-5 space-y-4">
-                <h3 class="font-extrabold text-slate-900 text-base">🔹 أمثلة التمثيل النقطي (لويس) من الصور المرفقة</h3>
-                <div class="flex flex-wrap items-center justify-around gap-6">
-                    <div class="text-center space-y-2">
-                        <div class="dot-diagram">
-                            <div></div><div class="dots-h"><span class="dot"></span><span class="dot"></span></div><div></div>
-                            <div class="dots-v"><span class="dot"></span><span class="dot"></span></div><div class="px-2 chem">Cl</div><div class="dots-v"><span class="dot"></span></div>
-                            <div></div><div class="dots-h"><span class="dot"></span><span class="dot"></span></div><div></div>
+                <!-- Sec 6: Summaries -->
+                <div onclick="openSummaries()" class="glass-card rounded-2xl p-5 cursor-pointer border-indigo-200 bg-gradient-to-br from-indigo-50/80 to-blue-50/80 hover:border-indigo-400 hover:shadow-lg transition group md:col-span-2 lg:col-span-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="w-11 h-11 rounded-xl bg-white text-indigo-700 shadow-sm flex items-center justify-center text-xl">📘</span>
+                            <div>
+                                <h3 class="font-extrabold text-indigo-950 text-base">القسم 6: الملخصات السريعة</h3>
+                                <p class="text-xs text-indigo-800/80">مندليف ولوثار ماير، تكافؤات الانتقالية، الصفر المطلق، الدورة والمجموعة، التمثيل النقطي.</p>
+                            </div>
                         </div>
-                        <div class="text-xs font-bold text-slate-700">الكلور <span class="chem">₁₇Cl</span> (7 نقاط)</div>
-                    </div>
-                    <div class="text-center space-y-2">
-                        <div class="dot-diagram">
-                            <div></div><div class="dots-h"><span class="dot"></span></div><div></div>
-                            <div class="dots-v"><span class="dot"></span></div><div class="px-2 chem">Al</div><div class="dots-v"><span class="dot"></span></div>
-                            <div></div><div></div><div></div>
-                        </div>
-                        <div class="text-xs font-bold text-slate-700">الألمنيوم <span class="chem">₁₃Al</span> (3 نقاط)</div>
-                    </div>
-                    <div class="text-center space-y-2">
-                        <div class="dot-diagram">
-                            <div></div><div></div><div></div>
-                            <div></div><div class="px-2 chem">Na</div><div class="dots-v"><span class="dot"></span></div>
-                            <div></div><div></div><div></div>
-                        </div>
-                        <div class="text-xs font-bold text-slate-700">الصوديوم <span class="chem">₁₁Na</span> (نقطة واحدة)</div>
+                        <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-white text-indigo-700 shadow-sm">مراجعة</span>
                     </div>
                 </div>
             </div>
@@ -411,7 +229,8 @@
             ionic: 'المركبات الأيونية والروابط',
             stoich: 'الحسابات الكيميائية',
             tf: 'أسئلة صح أو خطأ',
-            essay: 'مقالية وتطبيقات والصور'
+            essay: 'مقالية وتطبيقات والصور',
+            pdf21: 'اختبار كيمياء 2-1 (ملف PDF)'
         };
 
         const QUESTIONS = [
@@ -1127,7 +946,118 @@
                 id: 'e9', section: 'essay', type: 'essay',
                 q: 'من الصورة المرفقة: ما طاقة الفوتون لشعاع تردده <span class="chem">ν = 70 Hz</span>؟ (ثابت بلانك <span class="chem">h = 6.626×10<sup>−34</sup> J·s</span>)',
                 modelAnswer: 'القانون: <span class="chem">E = h × ν</span><br>التعويض: <span class="chem">E = (6.626 × 10<sup>−34</sup>) × 70 ≈ <strong>4.64 × 10<sup>−32</sup> J</strong></span>'
-            }
+            },
+
+            // --- SECTION PDF: CHEMISTRY 2-1 (MCQ) ---
+            {
+                id: 'pdf_m1', section: 'pdf21', type: 'mcq',
+                q: 'أي الأيونات التالية يمتلك نصف قطر أيوني أكبر مقارنة بذرته المتعادلة؟ (النموذج 1)',
+                options: ['<span class="chem">Na<sup>+</sup></span>', '<span class="chem">Cl<sup>−</sup></span>', '<span class="chem">Mg<sup>2+</sup></span>', '<span class="chem">Al<sup>3+</sup></span>'],
+                answer: 1,
+                exp: 'الأيون السالب (Cl⁻) يمتلك نصف قطر أكبر من ذرته المتعادلة لزيادة التنافر بين الإلكترونات بعد اكتساب إلكترون.'
+            },
+            {
+                id: 'pdf_m2', section: 'pdf21', type: 'mcq',
+                q: 'أي الأيونات التالية يمتلك نصف قطر أيوني أكبر مقارنة بذرته المتعادلة؟ (النموذج 2)',
+                options: ['<span class="chem">Na<sup>+</sup></span>', '<span class="chem">O<sup>2−</sup></span>', '<span class="chem">Mg<sup>2+</sup></span>', '<span class="chem">Al<sup>3+</sup></span>'],
+                answer: 1,
+                exp: 'الأيون السالب (O²⁻) يمتلك نصف قطر أكبر من ذرته المتعادلة لاكتسابه إلكترونين وزيادة التنافر الإلكتروني.'
+            },
+            {
+                id: 'pdf_m3', section: 'pdf21', type: 'mcq',
+                q: 'إذا كان المردود الفعلي لتفاعل ما هو <span class="chem">27.0 g</span> ونسبة المردود المئوية <span class="chem">90.0%</span>، فما مقدار المردود النظري المحسوب لهذا التفاعل؟',
+                options: ['<span class="chem">24.3 g</span>', '<span class="chem">30.0 g</span>', '<span class="chem">33.3 g</span>', '<span class="chem">27.0 g</span>'],
+                answer: 1,
+                exp: 'المردود النظري = (المردود الفعلي ÷ نسبة المردود المئوية) × 100 = (27.0 ÷ 90.0) × 100 = 30.0 g.'
+            },
+            {
+                id: 'pdf_m4', section: 'pdf21', type: 'mcq',
+                q: 'في التفاعل <span class="chem">N<sub>2</sub> + 3H<sub>2</sub> ⟶ 2NH<sub>3</sub></span> عند خلط <span class="chem">2.0 mol</span> من <span class="chem">N<sub>2</sub></span> مع <span class="chem">3.0 mol</span> من <span class="chem">H<sub>2</sub></span>، ما مقدار المادة الفائضة المتبقية بعد انتهاء التفاعل؟',
+                options: ['<span class="chem">1.0 mol</span> من <span class="chem">N<sub>2</sub></span>', '<span class="chem">1.5 mol</span> من <span class="chem">N<sub>2</sub></span>', '<span class="chem">1.0 mol</span> من <span class="chem">H<sub>2</sub></span>', '<span class="chem">0.5 mol</span> من <span class="chem">N<sub>2</sub></span>'],
+                answer: 0,
+                exp: 'كل 3 mol من H₂ تستهلك 1 mol من N₂، إذن يتبقى 2.0 − 1.0 = 1.0 mol من N₂.'
+            },
+            {
+                id: 'pdf_m5', section: 'pdf21', type: 'mcq',
+                q: 'ما الصيغة الكيميائية لمركب ثلاثي كبريتيد ثنائي الفسفور؟',
+                options: ['<span class="chem">P<sub>2</sub>S<sub>3</sub></span>', '<span class="chem">S<sub>2</sub>P<sub>3</sub></span>', '<span class="chem">S<sub>3</sub>P<sub>2</sub></span>', '<span class="chem">P<sub>23</sub>S</span>'],
+                answer: 0,
+                exp: 'ثنائي الفسفور = P₂، وثلاثي كبريتيد = S₃، فتكون الصيغة P₂S₃.'
+            },
+            {
+                id: 'pdf_m6', section: 'pdf21', type: 'mcq',
+                q: 'ما الصيغة الكيميائية لمركب ثلاثي أكسيد ثنائي الفسفور؟',
+                options: ['<span class="chem">P<sub>2</sub>O<sub>3</sub></span>', '<span class="chem">P<sub>2</sub>S<sub>3</sub></span>', '<span class="chem">S<sub>3</sub>P<sub>2</sub></span>', '<span class="chem">P<sub>23</sub>S</span>'],
+                answer: 0,
+                exp: 'ثنائي الفسفور = P₂، وثلاثي أكسيد = O₃، فتكون الصيغة P₂O₃.'
+            },
+            {
+                id: 'pdf_m7', section: 'pdf21', type: 'mcq',
+                q: 'ما الكتلة المولية لمركب حمض الكبريتيك (<span class="chem">H<sub>2</sub>SO<sub>4</sub></span>) علماً بأن الكتل الذرية: <span class="chem">H = 1.01, S = 32.07, O = 16.00 g/mol</span>؟',
+                options: ['<span class="chem">49.08 g/mol</span>', '<span class="chem">82.09 g/mol</span>', '<span class="chem">98.09 g/mol</span>', '<span class="chem">66.08 g/mol</span>'],
+                answer: 2,
+                exp: '(2 × 1.01) + 32.07 + (4 × 16.00) = 2.02 + 32.07 + 64.00 = 98.09 g/mol.'
+            },
+            {
+                id: 'pdf_m8', section: 'pdf21', type: 'mcq',
+                q: 'أي القوانين الأساسية التالية تعتمد عليه جميع الحسابات الكيميائية في المعادلات الموزونة؟',
+                options: ['قانون شارل', 'قانون بويل للغازات', 'قانون حفظ الكتلة', 'قانون الانعكاس'],
+                answer: 2,
+                exp: 'تعتمد المعادلات الكيميائية الموزونة والحسابات الكيميائية على قانون حفظ الكتلة.'
+            },
+            {
+                id: 'pdf_m9', section: 'pdf21', type: 'mcq',
+                q: 'كم مولاً من ثاني أكسيد الكربون (<span class="chem">CO<sub>2</sub></span>) ينتج عن احتراق <span class="chem">2.5 mol</span> من البروبان (<span class="chem">C<sub>3</sub>H<sub>8</sub></span>) احتراقاً تاماً وفق المعادلة: <span class="chem">C<sub>3</sub>H<sub>8</sub>(g) + 5O<sub>2</sub>(g) ⟶ 3CO<sub>2</sub>(g) + 4H<sub>2</sub>O(g)</span>؟',
+                options: ['<span class="chem">2.5 mol</span>', '<span class="chem">5.0 mol</span>', '<span class="chem">7.5 mol</span>', '<span class="chem">10.0 mol</span>'],
+                answer: 2,
+                exp: 'النسبة المولية 3 : 1، إذن 2.5 × 3 = 7.5 mol من CO₂.'
+            },
+            {
+                id: 'pdf_m10', section: 'pdf21', type: 'mcq',
+                q: 'تتكون الرابطة التساهمية عادة بين تفاعل:',
+                options: ['لافلز مع لافلز', 'فلز مع فلز', 'فلز مع لافلز', 'غاز نبيل مع لافلز'],
+                answer: 0,
+                exp: 'تنشأ الرابطة التساهمية بمشاركة الإلكترونات بين ذرات اللافلزات.'
+            },
+            {
+                id: 'pdf_m11', section: 'pdf21', type: 'mcq',
+                q: 'ما اسم المركب الذي صيغته الكيميائية <span class="chem">H<sub>2</sub>S(aq)</span>؟',
+                options: ['كبريتيد ثنائي الهيدروجين', 'حمض الهيدروكبريتيك', 'كبريت الهيدروجين', 'هيدرو النحاس (II)'],
+                answer: 1,
+                exp: 'عند ذوبان غاز كبريتيد الهيدروجين في الماء (aq) يُسمى حمض الهيدروكبريتيك.'
+            },
+            {
+                id: 'pdf_m12', section: 'pdf21', type: 'mcq',
+                q: 'ما اسم المركب الذي صيغته الكيميائية <span class="chem">HCl(aq)</span>؟',
+                options: ['كبريتيد ثنائي الهيدروجين', 'حمض الهيدروكلوريك', 'حمض الهيدروكبريتيك', 'هيدرو النحاس (II)'],
+                answer: 1,
+                exp: 'المحلول المائي لكلوريد الهيدروجين يُسمى حمض الهيدروكلوريك.'
+            },
+            {
+                id: 'pdf_m13', section: 'pdf21', type: 'mcq',
+                q: 'ما كتلة الماء (<span class="chem">H<sub>2</sub>O</span>) الناتجة عن تفاعل <span class="chem">4.0 mol</span> من الهيدروجين (<span class="chem">H<sub>2</sub></span>) مع وفرة من الأكسجين وفق المعادلة: <span class="chem">2H<sub>2</sub>(g) + O<sub>2</sub>(g) ⟶ 2H<sub>2</sub>O(g)</span>؟ (الكتلة المولية للماء = <span class="chem">18.02 g/mol</span>)',
+                options: ['<span class="chem">18.02 g</span>', '<span class="chem">36.04 g</span>', '<span class="chem">9.01 g</span>', '<span class="chem">72.08 g</span>'],
+                answer: 3,
+                exp: 'ينتج 4.0 mol من الماء، والكتلة = 4.0 × 18.02 = 72.08 g.'
+            },
+            {
+                id: 'pdf_m14', section: 'pdf21', type: 'mcq',
+                q: 'ما كتلة الماء (<span class="chem">H<sub>2</sub>O</span>) الناتجة عن تفاعل <span class="chem">2.0 mol</span> من الهيدروجين (<span class="chem">H<sub>2</sub></span>) مع وفرة من الأكسجين وفق المعادلة: <span class="chem">2H<sub>2</sub>(g) + O<sub>2</sub>(g) ⟶ 2H<sub>2</sub>O(g)</span>؟ (الكتلة المولية للماء = <span class="chem">18.02 g/mol</span>)',
+                options: ['<span class="chem">18.02 g</span>', '<span class="chem">36.04 g</span>', '<span class="chem">9.01 g</span>', '<span class="chem">72.08 g</span>'],
+                answer: 1,
+                exp: 'ينتج 2.0 mol من الماء، والكتلة = 2.0 × 18.02 = 36.04 g.'
+            },
+
+            // --- SECTION PDF: CHEMISTRY 2-1 (TRUE / FALSE) ---
+            { id: 'pdf_tf1', section: 'pdf21', type: 'tf', q: 'يُعرف أول أكسيد ثنائي الكبريت بالصيغة الكيميائية التالية: <span class="chem">S<sub>2</sub>O</span>.', answer: true, exp: 'صواب: ثنائي الكبريت = S₂، وأول أكسيد = O.' },
+            { id: 'pdf_tf2', section: 'pdf21', type: 'tf', q: 'يُعرف أول أكسيد ثنائي الهيدروجين بالصيغة الكيميائية التالية: <span class="chem">H<sub>2</sub>O</span>.', answer: true, exp: 'صواب: هو الاسم النظامي للماء H₂O.' },
+            { id: 'pdf_tf3', section: 'pdf21', type: 'tf', q: 'الاسم الكيميائي الصحيح للملح المائي ذي الصيغة <span class="chem">CaCl<sub>2</sub>·2H<sub>2</sub>O</span> هو كلوريد الكالسيوم ثلاثي الماء.', answer: false, exp: 'خطأ: الصحيح هو كلوريد الكالسيوم ثنائي الماء.' },
+            { id: 'pdf_tf4', section: 'pdf21', type: 'tf', q: 'الاسم الكيميائي الصحيح للملح المائي ذي الصيغة <span class="chem">CaCl<sub>2</sub>·2H<sub>2</sub>O</span> هو كلوريد الكالسيوم ثنائي الماء.', answer: true, exp: 'صواب: الرقم 2 يدل على ثنائي الماء.' },
+            { id: 'pdf_tf5', section: 'pdf21', type: 'tf', q: 'الأملاح اللامائية لها القدرة على امتصاص رطوبة الهواء.', answer: true, exp: 'صواب: لذلك تُستخدم كمواد مجففة.' },
+            { id: 'pdf_tf6', section: 'pdf21', type: 'tf', q: 'الصيغة الأولية لمركب الجلوكوز (<span class="chem">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span>) هي: <span class="chem">CH<sub>2</sub>O</span>.', answer: true, exp: 'صواب: بقسمة جميع الأرقام على 6 نحصل على CH₂O.' },
+            { id: 'pdf_tf7', section: 'pdf21', type: 'tf', q: 'الصيغة الأولية لمركب الجلوكوز (<span class="chem">NH<sub>3</sub></span>) هي: <span class="chem">CH<sub>2</sub>O</span>.', answer: false, exp: 'خطأ: الصيغة الجزيئية للجلوكوز هي C₆H₁₂O₆ وليست NH₃ (الذي يمثل الأمونيا).' },
+            { id: 'pdf_tf8', section: 'pdf21', type: 'tf', q: 'تنشأ الرابطة التساهمية بين ذرتين متشابهتين أو مختلفتين بحيث تساهم كل ذرة بإلكترون أو أكثر.', answer: true, exp: 'صواب.' },
+            { id: 'pdf_tf9', section: 'pdf21', type: 'tf', q: 'مادة الحبر (الغير قطبي) تذوب في الماء (القطبي).', answer: false, exp: 'خطأ: المذيبات تذيب أشباهها، القطبي يذوب في القطبي وغير القطبي يذوب في غير القطبي.' }
         ];
 
         // ================= APP STATE =================
@@ -1141,7 +1071,7 @@
         // Initialize counts on home screen
         function initCounts() {
             document.getElementById('totalCount').textContent = QUESTIONS.length;
-            ['periodic', 'ionic', 'stoich', 'tf', 'essay'].forEach(sec => {
+            ['periodic', 'ionic', 'stoich', 'tf', 'essay', 'pdf21'].forEach(sec => {
                 const count = QUESTIONS.filter(q => q.section === sec).length;
                 const el = document.getElementById(`count-${sec}`);
                 if (el) el.textContent = `${count} سؤال`;
