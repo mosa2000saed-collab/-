@@ -143,78 +143,172 @@
             </div>
 
             <!-- Sections Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Sec 1 -->
-                <div onclick="startQuiz('periodic')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-blue-400 hover:shadow-lg transition group">
-                    <div class="flex items-start justify-between mb-3">
-                        <span class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl">📊</span>
-                        <span id="count-periodic" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">0 سؤال</span>
+            
+        </section>
+
+        <!-- QUIZ VIEW -->
+        <section id="quizView" class="hidden fade-in space-y-5">
+            <!-- Top Bar: Progress & Scores -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span id="quizSectionBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-100 text-blue-800">الاختبار</span>
+                        <span id="qTypeBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">اختيار من متعدد</span>
                     </div>
-                    <h3 class="font-extrabold text-slate-900 text-base mb-1 group-hover:text-blue-700 transition">القسم 1: الجدول الدوري وتدرج الخواص</h3>
-                    <p class="text-xs text-slate-500">موزلي، الفئات، الكهروسالبية، نصف القطر، التوزيع الإلكتروني.</p>
+                    <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+                        <span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">صح: <span id="scoreCorrect">0</span></span>
+                        <span class="text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200">خطأ: <span id="scoreWrong">0</span></span>
+                        <span class="text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">سؤال <span id="currentQNum">1</span> / <span id="totalQNum">0</span></span>
+                    </div>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="progressBar" class="bg-gradient-to-l from-blue-600 to-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+                <h2 id="questionText" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-relaxed"></h2>
+
+                <!-- MCQ / TF Options -->
+                <div id="optionsContainer" class="space-y-3"></div>
+
+                <!-- Essay Input Area -->
+                <div id="essayContainer" class="hidden space-y-3">
+                    <textarea id="essayInput" rows="4" placeholder="اكتب إجابتك هنا لمراجعتها..." class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none text-slate-800 text-sm sm:text-base resize-y"></textarea>
+                    <button id="revealEssayBtn" onclick="revealEssayAnswer()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow transition">
+                        👁️ إظهار الإجابة النموذجية
+                    </button>
                 </div>
 
-                <!-- Sec 2 -->
-                <div onclick="startQuiz('ionic')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-indigo-400 hover:shadow-lg transition group">
-                    <div class="flex items-start justify-between mb-3">
-                        <span class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl">⚛️</span>
-                        <span id="count-ionic" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">0 سؤال</span>
-                    </div>
-                    <h3 class="font-extrabold text-slate-900 text-base mb-1 group-hover:text-indigo-700 transition">القسم 2: المركبات الأيونية والروابط</h3>
-                    <p class="text-xs text-slate-500">الرابطة الأيونية والفلزية، التسمية، طاقة الشبكة البلورية، السبائك.</p>
+                <!-- Explanation / Feedback Box -->
+                <div id="explanationBox" class="hidden rounded-2xl p-4 sm:p-5 border-2 fade-in space-y-2">
+                    <div id="explanationHeader" class="flex items-center gap-2 font-extrabold text-base"></div>
+                    <p id="explanationText" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
                 </div>
 
-                <!-- Sec 3 -->
-                <div onclick="startQuiz('stoich')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-emerald-400 hover:shadow-lg transition group">
-                    <div class="flex items-start justify-between mb-3">
-                        <span class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">⚖️</span>
-                        <span id="count-stoich" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">0 سؤال</span>
-                    </div>
-                    <h3 class="font-extrabold text-slate-900 text-base mb-1 group-hover:text-emerald-700 transition">القسم 3: الحسابات الكيميائية</h3>
-                    <p class="text-xs text-slate-500">النسب المولية، المادة المحددة، المردود المئوي، الأملاح المائية.</p>
+                <!-- Self Grade Buttons for Essay -->
+                <div id="selfGradeBtns" class="hidden flex flex-wrap gap-3 pt-2">
+                    <button onclick="gradeEssay(true)" class="flex-1 min-w-[140px] py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow transition">✅ إجابتي صحيحة</button>
+                    <button onclick="gradeEssay(false)" class="flex-1 min-w-[140px] py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold shadow transition">❌ أحتاج مراجعة</button>
                 </div>
 
-                <!-- Sec 4 -->
-                <div onclick="startQuiz('tf')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-amber-400 hover:shadow-lg transition group">
-                    <div class="flex items-start justify-between mb-3">
-                        <span class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">✔️</span>
-                        <span id="count-tf" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">0 سؤال</span>
+                <!-- Next Button -->
+                <div class="flex justify-end pt-2">
+                    <button id="nextBtn" onclick="nextQuestion()" class="hidden px-8 py-3.5 rounded-2xl bg-gradient-to-l from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold shadow-lg transition">
+                        السؤال التالي ←
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS VIEW -->
+        <section id="resultsView" class="hidden fade-in space-y-6">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 text-center shadow-xl space-y-4">
+                <div id="resultEmoji" class="text-6xl">🏆</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">اكتمل الاختبار!</h2>
+                <p id="resultMessage" class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto"></p>
+
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto py-4">
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3">
+                        <div id="resPercent" class="text-2xl font-extrabold text-blue-700">0%</div>
+                        <div class="text-xs font-bold text-blue-900/70">النسبة</div>
                     </div>
-                    <h3 class="font-extrabold text-slate-900 text-base mb-1 group-hover:text-amber-700 transition">القسم 4: أسئلة صح أو خطأ</h3>
-                    <p class="text-xs text-slate-500">مراجعة سريعة للمفاهيم الأساسية مع تصحيح العبارات الخاطئة.</p>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                        <div id="resCorrect" class="text-2xl font-extrabold text-emerald-700">0</div>
+                        <div class="text-xs font-bold text-emerald-900/70">صحيحة</div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3">
+                        <div id="resWrong" class="text-2xl font-extrabold text-rose-700">0</div>
+                        <div class="text-xs font-bold text-rose-900/70">خاطئة</div>
+                    </div>
                 </div>
 
-                <!-- Sec 5 -->
-                <div onclick="startQuiz('essay')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-rose-400 hover:shadow-lg transition group">
-                    <div class="flex items-start justify-between mb-3">
-                        <span class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl">✍️</span>
-                        <span id="count-essay" class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">0 سؤال</span>
-                    </div>
-                    <h3 class="font-extrabold text-slate-900 text-base mb-1 group-hover:text-rose-700 transition">القسم 5: مقالية وتطبيقات والصور</h3>
-                    <p class="text-xs text-slate-500">علل، عرف، التوزيع الإلكتروني والتمثيل النقطي، التردد وطاقة الفوتون.</p>
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button onclick="restartCurrentQuiz()" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow transition">🔄 إعادة نفس القسم</button>
+                    <button onclick="goHome()" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition">🏠 العودة للرئيسية</button>
+                </div>
+            </div>
+
+            <!-- Mistakes Review -->
+            <div id="mistakesSection" class="hidden space-y-3">
+                <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                    <span>📌</span> مراجعة الأخطاء (<span id="mistakesCount">0</span>)
+                </h3>
+                <div id="mistakesList" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- SUMMARIES VIEW -->
+        <section id="summariesView" class="hidden fade-in space-y-5">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📘 الملخصات السريعة للمراجعة</h2>
+                <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">عودة للرئيسية</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Mendeleev & Meyer -->
+                <div class="glass-card rounded-2xl p-5 space-y-2 border-r-4 border-r-blue-500">
+                    <h3 class="font-extrabold text-blue-900 text-base">📍 مندليف ولوثار ماير</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        لاحظ العالِمان تكرار خواص العناصر بشكل دوري عند ترتيبها تصاعدياً وفقاً لـ <strong>كتلتها الذرية (الأوزان الذرية)</strong>.
+                    </p>
                 </div>
 
-                <!-- Sec PDF: Chemistry 2-1 -->
-                <div onclick="startQuiz('pdf21')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-purple-400 hover:shadow-lg transition group">
-                    <div class="flex items-start justify-between mb-3">
-                        <span class="w-11 h-11 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl">📄</span>
-                        <span id="count-pdf21" class="text-xs font-bold px-2.5 py-1 rounded-full bg-purple-50 text-purple-700">0 سؤال</span>
-                    </div>
-                    <h3 class="font-extrabold text-slate-900 text-base mb-1 group-hover:text-purple-700 transition">اختبار كيمياء 2-1 (ملف PDF)</h3>
-                    <p class="text-xs text-slate-500">أسئلة الباب الرابع والخامس (النموذجين 1 و 2): اختيارات وصح أو خطأ.</p>
+                <!-- Absolute Zero -->
+                <div class="glass-card rounded-2xl p-5 space-y-2 border-r-4 border-r-cyan-500">
+                    <h3 class="font-extrabold text-cyan-900 text-base">❄️ الصفر المطلق</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        هو الدرجة التي تتوقف فيها الجزيئات عن الحركة تماماً:
+                        <br>• <strong>نظرياً:</strong> صحيح.
+                        <br>• <strong>عملياً:</strong> مستحيل الوصول لهذه الدرجة على الأرض أو توقف حركة الجزيئات تماماً.
+                    </p>
                 </div>
 
-                <!-- Sec 6: Summaries -->
-                <div onclick="openSummaries()" class="glass-card rounded-2xl p-5 cursor-pointer border-indigo-200 bg-gradient-to-br from-indigo-50/80 to-blue-50/80 hover:border-indigo-400 hover:shadow-lg transition group md:col-span-2 lg:col-span-3">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <span class="w-11 h-11 rounded-xl bg-white text-indigo-700 shadow-sm flex items-center justify-center text-xl">📘</span>
-                            <div>
-                                <h3 class="font-extrabold text-indigo-950 text-base">القسم 6: الملخصات السريعة</h3>
-                                <p class="text-xs text-indigo-800/80">مندليف ولوثار ماير، تكافؤات الانتقالية، الصفر المطلق، الدورة والمجموعة، التمثيل النقطي.</p>
+                <!-- Transition Metals Valences -->
+                <div class="glass-card rounded-2xl p-5 space-y-3 border-r-4 border-r-indigo-500">
+                    <h3 class="font-extrabold text-indigo-900 text-base">⚛️ تكافؤات العناصر الانتقالية الـ 5</h3>
+                    <ul class="text-sm text-slate-700 space-y-1.5">
+                        <li>• <strong>الحديد (Fe):</strong> +2 و +3</li>
+                        <li>• <strong>النحاس (Cu):</strong> +1 و +2</li>
+                        <li>• <strong>الذهب (Au):</strong> +1 و +3</li>
+                        <li>• <strong>الفضة (Ag):</strong> +1 غالباً (وقد تتواجد بنسب نادرة في حالات +2 أو +3)</li>
+                        <li>• <strong>النيكل (Ni):</strong> +2 و +3</li>
+                    </ul>
+                </div>
+
+                <!-- Period & Group Rules -->
+                <div class="glass-card rounded-2xl p-5 space-y-3 border-r-4 border-r-emerald-500">
+                    <h3 class="font-extrabold text-emerald-900 text-base">📊 إيجاد رقم الدورة والمجموعة</h3>
+                    <ul class="text-sm text-slate-700 space-y-1.5">
+                        <li>• <strong>رقم الدورة (د):</strong> رقم آخر مدار رئيسي (أعلى معامل n).</li>
+                        <li>• <strong>رقم المجموعة (م):</strong> مجموع إلكترونات آخر مدار (وللفئة <span class="chem">p</span> نضيف 10).</li>
+                        <li>• مثال <span class="chem">₁₁Na: 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup></span> ← الدورة 3 | المجموعة 1.</li>
+                        <li>• مثال <span class="chem">₁₆S: 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>4</sup></span> ← الدورة 3 | المجموعة 16.</li>
+                        <li>• مثال <span class="chem">₂₆Fe: ... 4s<sup>2</sup> 3d<sup>6</sup></span> ← الدورة 4 | المجموعة 8.</li>
+                    </ul>
+                </div>
+
+                <!-- Lewis Dot Diagrams -->
+                <div class="glass-card rounded-2xl p-5 space-y-3 md:col-span-2 border-r-4 border-r-amber-500">
+                    <h3 class="font-extrabold text-amber-900 text-base">🔵 التمثيل النقطي (إلكترونات التكافؤ)</h3>
+                    <div class="flex flex-wrap items-center justify-around gap-6 pt-2">
+                        <div class="text-center space-y-2">
+                            <div class="dot-diagram">
+                                <span></span><div class="dots-h"><span class="dot"></span><span class="dot"></span></div><span></span>
+                                <div class="dots-v"><span class="dot"></span><span class="dot"></span></div><span class="chem px-1">Cl</span><div class="dots-v"><span class="dot"></span></div>
+                                <span></span><div class="dots-h"><span class="dot"></span><span class="dot"></span></div><span></span>
                             </div>
+                            <p class="text-xs font-bold text-slate-700">الكلور <span class="chem">₁₇Cl</span> (7 نقاط تكافؤ)</p>
                         </div>
-                        <span class="text-xs font-bold px-3 py-1.5 rounded-full bg-white text-indigo-700 shadow-sm">مراجعة</span>
+                        <div class="text-center space-y-2">
+                            <div class="dot-diagram">
+                                <span></span><div class="dots-h"><span class="dot"></span></div><span></span>
+                                <div class="dots-v"><span class="dot"></span></div><span class="chem px-1">Al</span><div class="dots-v"><span class="dot"></span></div>
+                                <span></span><span></span><span></span>
+                            </div>
+                            <p class="text-xs font-bold text-slate-700">الألمنيوم <span class="chem">₁₃Al</span> (3 نقاط تكافؤ)</p>
+                        </div>
                     </div>
                 </div>
             </div>
