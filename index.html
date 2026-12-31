@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة اختبار الكيمياء التفاعلي الشامل</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e0eeff 50%, #f8fafc 100%);
+            min-height: 100vh;
+        }
+        .chem {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            unicode-bidi: isolate;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(219, 234, 254, 0.8);
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .dot-diagram {
+            display: inline-grid;
+            grid-template-columns: 18px auto 18px;
+            grid-template-rows: 18px auto 18px;
+            align-items: center;
+            justify-items: center;
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 1.5rem;
+            padding: 10px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+        }
+        .dots-h { display: flex; gap: 4px; }
+        .dots-v { display: flex; flex-direction: column; gap: 4px; }
+        .dot { width: 7px; height: 7px; background: #1d4ed8; border-radius: 50%; display: inline-block; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-blue-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <button onclick="goHome()" class="flex items-center gap-3 text-right group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">اختبار الكيمياء الشامل</h1>
+                    <p class="text-xs text-slate-500 font-medium">الجدول الدوري • الروابط الأيونية والفلزية • الحسابات الكيميائية</p>
+                </div>
+            </button>
+            <div class="flex items-center gap-2">
+                <button onclick="openSummaries()" class="px-3 py-2 text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl border border-indigo-200 transition">
+                    📘 الملخصات
+                </button>
+                <button id="homeBtn" onclick="goHome()" class="hidden px-3 py-2 text-xs sm:text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+                    الرئيسية
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+        <!-- HOME VIEW -->
+        <section id="homeView" class="fade-in space-y-6">
+            <!-- Hero Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl shadow-blue-900/5 text-center relative overflow-hidden">
+                <div class="absolute -top-12 -left-12 w-40 h-40 bg-blue-400/10 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-12 -right-12 w-40 h-40 bg-indigo-400/10 rounded-full blur-2xl"></div>
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 mb-3">
+                    <span>🧪</span> اختبار تفاعلي مع تصحيح وشرح فوري
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-3">الموقع من تصميم الطالب : موسى القاسمي</h2>
+                <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto mb-6">⚠️ **تنويه مهم**</p>
+                <p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto mb-6">
+قد يحتوي موقع الاختبار على بعض الأخطاء في إجابات الأسئلة أو تصحيحها، لذلك يُرجى التأكد من صحة الإجابات وعدم الاعتماد على الموقع بشكل كامل، والرجوع إلى الكتاب أو المصادر الموثوقة للتحقق منها.
+                </p>
+
+                <!-- Shuffle Toggle -->
+                <div class="flex flex-wrap items-center justify-center gap-4 mb-6">
+                    <label class="inline-flex items-center gap-2.5 cursor-pointer bg-slate-50 px-4 py-2 rounded-xl border border-slate-200">
+                        <input type="checkbox" id="shuffleToggle" class="w-4 h-4 accent-blue-600 rounded">
+                        <span class="text-sm font-bold text-slate-700">خلط الأسئلة عشوائياً (Shuffle)</span>
+                    </label>
+                </div>
+
+                <!-- Start Full Quiz -->
+                <button onclick="startQuiz('all')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-l from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-lg shadow-lg shadow-blue-600/25 hover:scale-[1.02] active:scale-[0.98] transition">
+                    🚀 ابدأ الاختبار الشامل (<span id="totalCount">0</span> سؤال)
+                </button>
+            </div>
+
+            <!-- Sections Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Sec 1 -->
+                <div onclick="startQuiz('periodic')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-blue-400 hover:shadow-lg transition group">
+                    <div class="flex items-start justify-between mb-3">
+                        <span class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl">📊</span>
+                        <span id="count-periodic" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">0 سؤال</span>
+                    </div>
+                    <h3 class="font-extrabold text-slate-900 text-base mb-1 group-hover:text-blue-700 transition">القسم 1: الجدول الدوري وتدرج الخواص</h3>
+                    <p class="text-xs text-slate-500">موزلي، الفئات، الكهروسالبية، نصف القطر، التوزيع الإلكتروني.</p>
+                </div>
+
+                <!-- Sec 2 -->
+                <div onclick="startQuiz('ionic')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-indigo-400 hover:shadow-lg transition group">
+                    <div class="flex items-start justify-between mb-3">
+                        <span class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl">⚛️</span>
+                        <span id="count-ionic" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">0 سؤال</span>
+                    </div>
+                    <h3 class="font-extrabold text-slate-900 text-base mb-1 group-hover:text-indigo-700 transition">القسم 2: المركبات الأيونية والروابط</h3>
+                    <p class="text-xs text-slate-500">الرابطة الأيونية والفلزية، التسمية، طاقة الشبكة البلورية، السبائك.</p>
+                </div>
+
+                <!-- Sec 3 -->
+                <div onclick="startQuiz('stoich')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-emerald-400 hover:shadow-lg transition group">
+                    <div class="flex items-start justify-between mb-3">
+                        <span class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">⚖️</span>
+                        <span id="count-stoich" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">0 سؤال</span>
+                    </div>
+                    <h3 class="font-extrabold text-slate-900 text-base mb-1 group-hover:text-emerald-700 transition">القسم 3: الحسابات الكيميائية</h3>
+                    <p class="text-xs text-slate-500">النسب المولية، المادة المحددة، المردود المئوي، الأملاح المائية.</p>
+                </div>
+
+                <!-- Sec 4 -->
+                <div onclick="startQuiz('tf')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-amber-400 hover:shadow-lg transition group">
+                    <div class="flex items-start justify-between mb-3">
+                        <span class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">✔️</span>
+                        <span id="count-tf" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">0 سؤال</span>
+                    </div>
+                    <h3 class="font-extrabold text-slate-900 text-base mb-1 group-hover:text-amber-700 transition">القسم 4: أسئلة صح أو خطأ</h3>
+                    <p class="text-xs text-slate-500">مراجعة سريعة للمفاهيم الأساسية مع تصحيح العبارات الخاطئة.</p>
+                </div>
+
+                <!-- Sec 5 -->
+                <div onclick="startQuiz('essay')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-rose-400 hover:shadow-lg transition group">
+                    <div class="flex items-start justify-between mb-3">
+                        <span class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-xl">✍️</span>
+                        <span id="count-essay" class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">0 سؤال</span>
+                    </div>
+                    <h3 class="font-extrabold text-slate-900 text-base mb-1 group-hover:text-rose-700 transition">القسم 5: مقالية وتطبيقات والصور</h3>
+                    <p class="text-xs text-slate-500">علل، عرف، التوزيع الإلكتروني والتمثيل النقطي، التردد وطاقة الفوتون.</p>
+                </div>
+
+                <!-- Sec 6: Summaries -->
+                <div onclick="openSummaries()" class="glass-card rounded-2xl p-5 cursor-pointer border-indigo-200 bg-gradient-to-br from-indigo-50/80 to-blue-50/80 hover:border-indigo-400 hover:shadow-lg transition group">
+                    <div class="flex items-start justify-between mb-3">
+                        <span class="w-11 h-11 rounded-xl bg-white text-indigo-700 shadow-sm flex items-center justify-center text-xl">📘</span>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white text-indigo-700">مراجعة</span>
+                    </div>
+                    <h3 class="font-extrabold text-indigo-950 text-base mb-1">القسم 6: الملخصات السريعة</h3>
+                    <p class="text-xs text-indigo-800/80">مندليف ولوثار ماير، تكافؤات الانتقالية، الصفر المطلق، الدورة والمجموعة.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ VIEW -->
+        <section id="quizView" class="hidden fade-in space-y-5">
+            <!-- Top Stats & Progress -->
+            <div class="glass-card rounded-2xl p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div class="flex items-center gap-2">
+                        <span id="quizSectionBadge" class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-bold text-xs">القسم</span>
+                        <span class="font-bold text-slate-700">السؤال <span id="currentQNum">1</span> من <span id="totalQNum">10</span></span>
+                    </div>
+                    <div class="flex items-center gap-3 font-bold text-xs sm:text-sm">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">✅ صحيح: <span id="scoreCorrect">0</span></span>
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">❌ خطأ: <span id="scoreWrong">0</span></span>
+                    </div>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-gradient-to-l from-blue-600 to-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-5 sm:p-8 shadow-xl shadow-blue-900/5 space-y-6">
+                <div class="space-y-2">
+                    <span id="qTypeBadge" class="inline-block text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">اختيار من متعدد</span>
+                    <h2 id="questionText" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-relaxed"></h2>
+                </div>
+
+                <!-- MCQ / TF Options Container -->
+                <div id="optionsContainer" class="grid grid-cols-1 gap-3"></div>
+
+                <!-- Essay Input Container -->
+                <div id="essayContainer" class="hidden space-y-4">
+                    <textarea id="essayInput" rows="3" placeholder="اكتب إجابتك هنا أو اختبر نفسك ذهنياً ثم اضغط على زر إظهار الإجابة النموذجية..." class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition text-sm sm:text-base resize-none"></textarea>
+                    <button id="revealEssayBtn" onclick="revealEssayAnswer()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition shadow-md">
+                        👁️ تحقق / إظهار الإجابة النموذجية
+                    </button>
+                </div>
+
+                <!-- Explanation Box (Hidden initially) -->
+                <div id="explanationBox" class="hidden rounded-2xl p-4 sm:p-5 border-2 fade-in space-y-2">
+                    <div class="flex items-center gap-2 font-extrabold text-base" id="explanationHeader"></div>
+                    <div id="explanationText" class="text-sm sm:text-base leading-relaxed text-slate-700"></div>
+                    <!-- Self grading buttons for Essay -->
+                    <div id="selfGradeBtns" class="hidden pt-3 flex flex-wrap gap-3">
+                        <button onclick="gradeEssay(true)" class="flex-1 min-w-[140px] px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-sm">
+                            إجابتي صحيحة ✅
+                        </button>
+                        <button onclick="gradeEssay(false)" class="flex-1 min-w-[140px] px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold transition shadow-sm">
+                            تحتاج مراجعة ❌
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <button onclick="goHome()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+                        خروج للقائمة
+                    </button>
+                    <button id="nextBtn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-md shadow-blue-600/20 transition flex items-center gap-2">
+                        <span>السؤال التالي</span>
+                        <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS VIEW -->
+        <section id="resultsView" class="hidden fade-in space-y-6">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 text-center shadow-xl shadow-blue-900/5 space-y-5">
+                <div id="resultEmoji" class="text-6xl">🎉</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">انتهى الاختبار!</h2>
+                <p id="resultMessage" class="text-slate-600 text-sm sm:text-base"></p>
+
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+                    <div class="bg-blue-50 border border-blue-100 rounded-2xl p-3">
+                        <div class="text-2xl font-extrabold text-blue-700" id="resPercent">0%</div>
+                        <div class="text-xs font-bold text-blue-600">النسبة</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3">
+                        <div class="text-2xl font-extrabold text-emerald-700" id="resCorrect">0</div>
+                        <div class="text-xs font-bold text-emerald-600">صحيحة</div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-100 rounded-2xl p-3">
+                        <div class="text-2xl font-extrabold text-rose-700" id="resWrong">0</div>
+                        <div class="text-xs font-bold text-rose-600">خاطئة</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+                    <button onclick="restartCurrentQuiz()" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-md transition">
+                        🔄 إعادة نفس القسم
+                    </button>
+                    <button onclick="goHome()" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition">
+                        🏠 العودة للرئيسية
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mistakes Review -->
+            <div id="mistakesSection" class="hidden space-y-4">
+                <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                    <span>📌</span> الأسئلة التي تحتاج مراجعة (<span id="mistakesCount">0</span>)
+                </h3>
+                <div id="mistakesList" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- SUMMARIES VIEW -->
+        <section id="summariesView" class="hidden fade-in space-y-5">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">📘 ملخصات سريعة وملاحظات هامة</h2>
+                <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-50 transition">
+                    عودة للرئيسية
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Mendeleev & Meyer -->
+                <div class="glass-card rounded-2xl p-5 space-y-2 border-r-4 border-r-blue-600">
+                    <h3 class="font-extrabold text-blue-900 text-base">📍 ملاحظة مندليف ولوثار ماير</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        لاحظ العالِمان <strong>ديميتري مندليف</strong> و<strong>لوثار ماير</strong> تكرار خواص العناصر بشكل دوري عند ترتيبها تصاعدياً وفقاً لـ <strong>كتلتها الذرية (الأوزان الذرية)</strong>.
+                        <br><span class="text-xs text-slate-500">(بينما قام هنري موزلي لاحقاً بترتيبها وفق أعدادها الذرية).</span>
+                    </p>
+                </div>
+
+                <!-- Absolute Zero -->
+                <div class="glass-card rounded-2xl p-5 space-y-2 border-r-4 border-r-cyan-600">
+                    <h3 class="font-extrabold text-cyan-900 text-base">❄️ الصفر المطلق</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        هو الدرجة التي تتوقف فيها الجزيئات عن الحركة تماماً.
+                        <br>• <strong>نظرياً:</strong> صحيح.
+                        <br>• <strong>عملياً:</strong> مستحيل الوصول لهذه الدرجة على الأرض أو توقف حركة الجزيئات تماماً.
+                    </p>
+                </div>
+
+                <!-- Transition Metals Valencies -->
+                <div class="glass-card rounded-2xl p-5 space-y-3 border-r-4 border-r-indigo-600">
+                    <h3 class="font-extrabold text-indigo-900 text-base">⚗️ تكافؤات العناصر الانتقالية الـ 5 الشائعة</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm">
+                        <div class="bg-indigo-50 rounded-xl p-2.5 text-center"><strong>الحديد (<span class="chem">Fe</span>)</strong><br><span class="text-indigo-700 font-bold">+2 ، +3</span></div>
+                        <div class="bg-indigo-50 rounded-xl p-2.5 text-center"><strong>النحاس (<span class="chem">Cu</span>)</strong><br><span class="text-indigo-700 font-bold">+1 ، +2</span></div>
+                        <div class="bg-indigo-50 rounded-xl p-2.5 text-center"><strong>الذهب (<span class="chem">Au</span>)</strong><br><span class="text-indigo-700 font-bold">+1 ، +3</span></div>
+                        <div class="bg-indigo-50 rounded-xl p-2.5 text-center"><strong>النيكل (<span class="chem">Ni</span>)</strong><br><span class="text-indigo-700 font-bold">+2 ، +3</span></div>
+                        <div class="bg-indigo-50 rounded-xl p-2.5 text-center col-span-2 sm:col-span-1"><strong>الفضة (<span class="chem">Ag</span>)</strong><br><span class="text-indigo-700 font-bold">+1 فقط*</span></div>
+                    </div>
+                    <p class="text-xs text-slate-500">* ملاحظة: الفضة شائعة بحالة أكسدة +1، ولكن قد تتواجد نادراً بحالات +2 أو +3 في مركبات محددة.</p>
+                </div>
+
+                <!-- Period & Group Rules -->
+                <div class="glass-card rounded-2xl p-5 space-y-3 border-r-4 border-r-emerald-600">
+                    <h3 class="font-extrabold text-emerald-900 text-base">🧭 طريقة إيجاد رقم الدورة والمجموعة (من الصور)</h3>
+                    <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+                        <li><strong>رقم الدورة (د):</strong> رقم آخر مدار (أعلى عدد كم رئيسي).</li>
+                        <li><strong>رقم المجموعة (م):</strong> مجموع إلكترونات آخر مدار (وللفئة <span class="chem">p</span> نضيف 10).</li>
+                    </ul>
+                    <div class="space-y-2 text-xs bg-emerald-50/70 p-3 rounded-xl">
+                        <div><strong><span class="chem">₃Li = 1s² 2s¹</span></strong> ← الدورة: 2 | التكافؤ: 1 | المجموعة: 1</div>
+                        <div><strong><span class="chem">₁₀Ne = 1s² 2s² 2p⁶</span></strong> ← الدورة: 2 | التكافؤ: 8 | المجموعة: 18</div>
+                        <div><strong><span class="chem">₂₆Fe = 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶</span></strong> ← الدورة: 4 | التكافؤ: 2 | المجموعة: 8</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lewis Dot Examples from Image -->
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+                <h3 class="font-extrabold text-slate-900 text-base">🔹 أمثلة التمثيل النقطي (لويس) من الصور المرفقة</h3>
+                <div class="flex flex-wrap items-center justify-around gap-6">
+                    <div class="text-center space-y-2">
+                        <div class="dot-diagram">
+                            <div></div><div class="dots-h"><span class="dot"></span><span class="dot"></span></div><div></div>
+                            <div class="dots-v"><span class="dot"></span><span class="dot"></span></div><div class="px-2 chem">Cl</div><div class="dots-v"><span class="dot"></span></div>
+                            <div></div><div class="dots-h"><span class="dot"></span><span class="dot"></span></div><div></div>
+                        </div>
+                        <div class="text-xs font-bold text-slate-700">الكلور <span class="chem">₁₇Cl</span> (7 نقاط)</div>
+                    </div>
+                    <div class="text-center space-y-2">
+                        <div class="dot-diagram">
+                            <div></div><div class="dots-h"><span class="dot"></span></div><div></div>
+                            <div class="dots-v"><span class="dot"></span></div><div class="px-2 chem">Al</div><div class="dots-v"><span class="dot"></span></div>
+                            <div></div><div></div><div></div>
+                        </div>
+                        <div class="text-xs font-bold text-slate-700">الألمنيوم <span class="chem">₁₃Al</span> (3 نقاط)</div>
+                    </div>
+                    <div class="text-center space-y-2">
+                        <div class="dot-diagram">
+                            <div></div><div></div><div></div>
+                            <div></div><div class="px-2 chem">Na</div><div class="dots-v"><span class="dot"></span></div>
+                            <div></div><div></div><div></div>
+                        </div>
+                        <div class="text-xs font-bold text-slate-700">الصوديوم <span class="chem">₁₁Na</span> (نقطة واحدة)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // ================= QUESTION BANK =================
+        const SECTION_NAMES = {
+            all: 'الاختبار الشامل',
+            periodic: 'الجدول الدوري وتدرج الخواص',
+            ionic: 'المركبات الأيونية والروابط',
+            stoich: 'الحسابات الكيميائية',
+            tf: 'أسئلة صح أو خطأ',
+            essay: 'مقالية وتطبيقات والصور'
+        };
+
+        const QUESTIONS = [
+            // --- SECTION 1: PERIODIC TABLE (10 MCQ) ---
+            {
+                id: 'p1', section: 'periodic', type: 'mcq',
+                q: 'العالم الذي رتب العناصر في الجدول الدوري تصاعدياً وفق أعدادها الذرية هو:',
+                options: ['مندليف', 'موزلي', 'نيولاندز', 'دالبرت'],
+                answer: 1,
+                exp: 'العالم هنري موزلي هو من رتب العناصر تصاعدياً وفق أعدادها الذرية، بينما رتبها مندليف ونيولاندز وفق الكتل الذرية.'
+            },
+            {
+                id: 'p2', section: 'periodic', type: 'mcq',
+                q: 'العناصر التي تقع في المجموعات من 3 إلى 12 في الجدول الدوري تسمى:',
+                options: ['الفلزات القلوية', 'العناصر الممثلة', 'العناصر الانتقالية', 'الهالوجينات'],
+                answer: 2,
+                exp: 'تقع العناصر الانتقالية (الفئة d) في وسط الجدول الدوري وتشمل المجموعات من 3 إلى 12.'
+            },
+            {
+                id: 'p3', section: 'periodic', type: 'mcq',
+                q: 'أي من الخواص التالية تزداد عند الانتقال من اليسار إلى اليمين عبر الدورة في الجدول الدوري؟',
+                options: ['الحجم الذري', 'نصف القطر الذري', 'الكهروسالبية (السالبية الكهربية)', 'الخاصية الفلزية'],
+                answer: 2,
+                exp: 'تزداد الكهروسالبية وطاقة التأين عند الانتقال من اليسار إلى اليمين عبر الدورة بسبب صغر الحجم الذري وزيادة جذب النواة للإلكترونات.'
+            },
+            {
+                id: 'p4', section: 'periodic', type: 'mcq',
+                q: 'تسمى عناصر المجموعة 17 في الجدول الدوري بـ:',
+                options: ['الغازات النبيلة', 'الهالوجينات', 'الفلزات القلوية الترابية', 'أشباه الفلزات'],
+                answer: 1,
+                exp: 'عناصر المجموعة 17 (مثل F, Cl, Br, I) تُسمى الهالوجينات وهي لافلزات نشطة جداً.'
+            },
+            {
+                id: 'p5', section: 'periodic', type: 'mcq',
+                q: 'أعلى العناصر في القيمة من حيث الكهروسالبية في الجدول الدوري هو عنصر:',
+                options: ['الفلور (F)', 'الصوديوم (Na)', 'الفرانسيوم (Fr)', 'الهيليوم (He)'],
+                answer: 0,
+                exp: 'الفلور (F) هو أعلى العناصر كهروسالبية (3.98)، بينما الفرانسيوم هو الأقل.'
+            },
+            {
+                id: 'p6', section: 'periodic', type: 'mcq',
+                q: 'صاحب "قانون الثمانيات" الذي رتب العناصر وفق الكتل الذرية ووجد أن الخواص تتكرر لكل ثمانية عناصر هو العالم:',
+                options: ['ديمتري مندليف', 'جون نيولاندز', 'هنري موزلي', 'ألكسندر ديشانكورتوا'],
+                answer: 1,
+                exp: 'جون نيولاندز هو واضع قانون الثمانيات (تتكرر الخواص كل 8 عناصر).'
+            },
+            {
+                id: 'p7', section: 'periodic', type: 'mcq',
+                q: 'أي من أشباه الفلزات التالية يُستخدم على نطاق واسع في صناعة الشرائح الإلكترونية والحواسيب؟',
+                options: ['السيليكون (Si)', 'الألومنيوم (Al)', 'الكبريت (S)', 'الفسفور (P)'],
+                answer: 0,
+                exp: 'السيليكون (Si) شبه فلز موصل للكهرباء بدرجة متوسطة ويُعد أساس صناعة الشرائح الإلكترونية.'
+            },
+            {
+                id: 'p8', section: 'periodic', type: 'mcq',
+                q: 'أي الفئات التالية تقع في أسفل الجدول الدوري وتضم اللانثانيدات والأكتينيدات؟',
+                options: ['الفئة <span class="chem">s</span>', 'الفئة <span class="chem">p</span>', 'الفئة <span class="chem">d</span>', 'الفئة <span class="chem">f</span>'],
+                answer: 3,
+                exp: 'الفئة f تقع منفصلة أسفل الجدول الدوري وتضم سلسلتي اللانثانيدات والأكتينيدات.'
+            },
+            {
+                id: 'p9', section: 'periodic', type: 'mcq',
+                q: 'العنصر الذي ينتهي توزيعه الإلكتروني بـ <span class="chem">[Ne] 3s<sup>2</sup> 3p<sup>5</sup></span> يقع في:',
+                options: ['الدورة 3 والمجموعة 17', 'الدورة 2 والمجموعة 7', 'الدورة 3 والمجموعة 5', 'الدورة 5 والمجموعة 17'],
+                answer: 0,
+                exp: 'أعلى مستوى طاقة رئيسي هو 3 (الدورة 3)، ومجموع إلكترونات التكافؤ 2+5=7 في الفئة p لذا رقم المجموعة = 7+10 = 17.'
+            },
+            {
+                id: 'p10', section: 'periodic', type: 'mcq',
+                q: 'عندما تفقد ذرة الفلز إلكترونات وتتحول إلى أيون موجب (كاتيون)، فإن حجم الأيون:',
+                options: ['يصبح أكبر من حجم ذرته المتعادلة', 'يصبح أصغر من حجم ذرته المتعادلة', 'يظل مساوياً لحجم ذرته المتعادلة', 'يتضاعف كلياً'],
+                answer: 1,
+                exp: 'عند فقد الإلكترونات يقل التنافر بين الإلكترونات المتبقية وقد يختفي مستوى طاقة كامل، فيصغر حجم الأيون الموجب.'
+            },
+
+            // --- SECTION 2: IONIC & METALLIC BONDING (MCQ) ---
+            {
+                id: 'i1', section: 'ionic', type: 'mcq',
+                q: 'ما المصطلح الذي يُطلق على ترتيب ثلاثي الأبعاد للأيونات في المركب الأيوني؟',
+                options: ['الشريحة البلورية', 'الشبكة البلورية', 'الرابطة التساهمية', 'الإلكترونات الحرة'],
+                answer: 1,
+                exp: 'الشبكة البلورية هي الترتيب الهندسي ثلاثي الأبعاد للأيونات الموجبة والسالبة.'
+            },
+            {
+                id: 'i2', section: 'ionic', type: 'mcq',
+                q: 'أيّ مما يلي هو الصيغة الكيميائية لمركب "هيدروكسيد الكالسيوم"؟',
+                options: ['<span class="chem">CaOH<sub>2</sub></span>', '<span class="chem">Ca(OH)<sub>2</sub></span>', '<span class="chem">Ca<sub>2</sub>OH</span>', '<span class="chem">CaO<sub>2</sub>H<sub>2</sub></span>'],
+                answer: 1,
+                exp: 'الكالسيوم شحنته +2 والهيدروكسيد -1، فنحتاج لمجموعتين من OH داخل أقواس: Ca(OH)₂.'
+            },
+            {
+                id: 'i3', section: 'ionic', type: 'mcq',
+                q: 'عند تفاعل ذرة الفلور (<span class="chem">F</span>) لتكوين أيون، فإنها تقوم بـ:',
+                options: ['فقد إلكترون واحد', 'اكتساب إلكترون واحد', 'اكتساب إلكترونين', 'مشاركة إلكترونين'],
+                answer: 1,
+                exp: 'الفلور في المجموعة 17 ويمتلك 7 إلكترونات تكافؤ، لذا يكتسب إلكتروناً واحداً للوصول للاستقرار الثماني.'
+            },
+            {
+                id: 'i4', section: 'ionic', type: 'mcq',
+                q: 'ما الاسم الصحيح للمركب الذي صيغته الكيميائية <span class="chem">FeCl<sub>3</sub></span>؟',
+                options: ['كلوريد الحديد (II)', 'كلوريد الحديد (III)', 'ثلاثي أكسيد الحديد', 'كلوريد الحديد الأحادي'],
+                answer: 1,
+                exp: 'الكلور شحنته -1×3 = -3، إذن شحنة الحديد +3، فيُسمى كلوريد الحديد (III).'
+            },
+            {
+                id: 'i5', section: 'ionic', type: 'mcq',
+                q: 'المحلول المائي أو المصهور الذي يوصل التيار الكهربائي يسمى:',
+                options: ['الخالي من الأيونات', 'الإلكتروليت', 'المركب التساهمي', 'العازل'],
+                answer: 1,
+                exp: 'الإلكتروليت هو المركب الأيوني الذي يوصل محلوله المائي أو مصهوره التيار الكهربائي.'
+            },
+            {
+                id: 'i6', section: 'ionic', type: 'mcq',
+                q: 'ما عدد الإلكترونات التي تفقدها ذرة الألومنيوم (<span class="chem">Al</span>) للوصول إلى التوزيع الإلكتروني المستقر؟',
+                options: ['إلكترون واحد', 'إلكترونان', '3 إلكترونات', '4 إلكترونات'],
+                answer: 2,
+                exp: 'الألمنيوم (Z=13) يمتلك 3 إلكترونات في مستواه الأخير فيفقدها ليكوّن أيون Al³⁺.'
+            },
+            {
+                id: 'i7', section: 'ionic', type: 'mcq',
+                q: 'أيّ الأيونات التالية تُعد مثلاً لأيون عديد الذرات المكتوب بشحنة موجبة؟',
+                options: ['الهيدروكسيد <span class="chem">OH<sup>−</sup></span>', 'الأمونيوم <span class="chem">NH<sub>4</sub><sup>+</sup></span>', 'النترات <span class="chem">NO<sub>3</sub><sup>−</sup></span>', 'الكبريتيت <span class="chem">SO<sub>3</sub><sup>2−</sup></span>'],
+                answer: 1,
+                exp: 'الأمونيوم NH₄⁺ هو الأيون عديد الذرات الوحيد الشائع الذي يحمل شحنة موجبة (+1).'
+            },
+            {
+                id: 'i8', section: 'ionic', type: 'mcq',
+                q: 'تتكون الرابطة الأيونية عادةً بين تفاعل:',
+                options: ['فلز مع لافلز', 'لافلز مع لافلز', 'فلز مع فلز', 'غاز نبيل مع لافلز'],
+                answer: 0,
+                exp: 'تتكون الرابطة الأيونية بانتقال الإلكترونات من الفلز (يفقد) إلى اللافلز (يكتسب).'
+            },
+            {
+                id: 'i9', section: 'ionic', type: 'mcq',
+                q: 'ما اسم المركب الذي صيغته الكيميائية <span class="chem">K<sub>2</sub>SO<sub>4</sub></span>؟',
+                options: ['كبريتيد البوتاسيوم', 'كبريتات البوتاسيوم', 'كبريتيت البوتاسيوم', 'أكسيد البوتاسيوم'],
+                answer: 1,
+                exp: 'SO₄²⁻ هي مجموعة الكبريتات، لذلك يسمى كبريتات البوتاسيوم.'
+            },
+            {
+                id: 'i10', section: 'ionic', type: 'mcq',
+                q: 'الشحنة الكهربائية لأيون عنصر الأكسجين (<span class="chem">O</span>) في مركباته الأيونية هي:',
+                options: ['+2', '-1', '-2', '+1'],
+                answer: 2,
+                exp: 'الأكسجين في المجموعة 16 ويمتلك 6 إلكترونات تكافؤ فيكتسب إلكترونين ليصبح شحنته -2.'
+            },
+            {
+                id: 'i11', section: 'ionic', type: 'mcq',
+                q: 'ما الصيغة الصحيحة لمركب "فوسفات المغنيسيوم"؟',
+                options: ['<span class="chem">MgPO<sub>4</sub></span>', '<span class="chem">Mg<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></span>', '<span class="chem">Mg<sub>2</sub>(PO<sub>4</sub>)<sub>3</sub></span>', '<span class="chem">Mg<sub>3</sub>PO<sub>4</sub></span>'],
+                answer: 1,
+                exp: 'المغنيسيوم +2 والفوسفات -3؛ بتبادل التكافؤات تكون الصيغة Mg₃(PO₄)₂.'
+            },
+            {
+                id: 'i12', section: 'ionic', type: 'mcq',
+                q: 'تتميز المركبات الأيونية بأنها ذات ألوان متعددة أحياناً في الطبيعة بسبب وجود عناصر:',
+                options: ['القلوية', 'الانتقالية', 'الهالوجينات', 'الغازات النبيلة'],
+                answer: 1,
+                exp: 'أيونات العناصر الانتقالية تعطي المركبات الأيونية ألوانها المميزة.'
+            },
+            {
+                id: 'i13', section: 'ionic', type: 'mcq',
+                q: 'ما الذي يحدد النسب التي تتحد بها الأيونات داخل وحدات الصيغة الكيميائية للمركب الأيوني؟',
+                options: ['حجم الذرة', 'أعداد أكسدة الأيونات لجعل الشحنة الكلية صفراً', 'درجات الانصهار', 'الكثافة'],
+                answer: 1,
+                exp: 'يجب أن يكون مجموع الشحنات الموجبة والسالبة في المركب الأيوني مساوياً للصفر.'
+            },
+            {
+                id: 'i14', section: 'ionic', type: 'mcq',
+                q: 'المصطلح الذي يدل على الشحنة الكهربائية للذرة عندما تفقد أو تكتسب إلكترونات يُعرف بـ:',
+                options: ['عدد التكافؤ / عدد الأكسدة', 'الكهروسالبية', 'طاقة التأين', 'نصف القطر الذري'],
+                answer: 0,
+                exp: 'عدد الأكسدة أو التكافؤ يدل على شحنة الأيون المتكون.'
+            },
+            {
+                id: 'i15', section: 'ionic', type: 'mcq',
+                q: 'تتسم التفاعلات التي تُكوِّن المركبات الأيونية غالبًا بأنها تفاعلات:',
+                options: ['ماصة للحرارة فقط', 'طاردة للطاقة/الحرارة', 'لا يتخللها أي تغير في الطاقة', 'بطيئة جداً وتستغرق سنوات'],
+                answer: 1,
+                exp: 'تكوين الشبكة البلورية يطلق طاقة كبيرة لذا تكون التفاعلات طاردة للحرارة.'
+            },
+            {
+                id: 'i16', section: 'ionic', type: 'mcq',
+                q: 'ما الاسم الصحيح للمركب الأيوني الذي صيغته الكيميائية <span class="chem">KBr</span>؟',
+                options: ['بروميد البوتاسيوم', 'برومات البوتاسيوم', 'بوتاسيوم بروميد', 'بروميد ثنائي البوتاسيوم'],
+                answer: 0,
+                exp: 'نضيف المقطع "يد" لاسم اللافلز (بروم ← بروميد) ثم الفلز (البوتاسيوم).'
+            },
+            {
+                id: 'i17', section: 'ionic', type: 'mcq',
+                q: 'ما الصيغة الكيميائية الصحيحة لمركب "أكسيد المغنيسيوم"؟',
+                options: ['<span class="chem">MgO<sub>2</sub></span>', '<span class="chem">Mg<sub>2</sub>O</span>', '<span class="chem">MgO</span>', '<span class="chem">Mg<sub>2</sub>O<sub>2</sub></span>'],
+                answer: 2,
+                exp: 'شحنة المغنيسيوم +2 والأكسجين -2، فتُلغى الأرقام وتصبح الصيغة MgO.'
+            },
+            {
+                id: 'i18', section: 'ionic', type: 'mcq',
+                q: 'عند اتحاد أيون الصوديوم (<span class="chem">Na<sup>+</sup></span>) مع أيون الأكسجين (<span class="chem">O<sup>2−</sup></span>)، ما الصيغة الناتجة؟',
+                options: ['<span class="chem">NaO</span>', '<span class="chem">Na<sub>2</sub>O</span>', '<span class="chem">NaO<sub>2</sub></span>', '<span class="chem">Na<sub>3</sub>O<sub>2</sub></span>'],
+                answer: 1,
+                exp: 'نحتاج لأيوني صوديوم (+1×2) لموازنة أيون أكسجين واحد (-2)، فتكون الصيغة Na₂O.'
+            },
+            {
+                id: 'i19', section: 'ionic', type: 'mcq',
+                q: 'ما اسم المركب الذي صيغته الكيميائية <span class="chem">CaS</span>؟',
+                options: ['كبريتات الكالسيوم', 'كبريتيد الكالسيوم', 'كبريتيت الكالسيوم', 'ثنائي كبريتيد الكالسيوم'],
+                answer: 1,
+                exp: 'الأيون أحادي الذرة S²⁻ يسمى كبريتيد، فالمركب كبريتيد الكالسيوم.'
+            },
+            {
+                id: 'i20', section: 'ionic', type: 'mcq',
+                q: 'ما الصيغة الكيميائية الصحيحة لمركب "هيدروكسيد الصوديوم"؟',
+                options: ['<span class="chem">NaOH</span>', '<span class="chem">Na(OH)<sub>2</sub></span>', '<span class="chem">Na<sub>2</sub>OH</span>', '<span class="chem">NaHO<sub>2</sub></span>'],
+                answer: 0,
+                exp: 'Na⁺ و OH⁻ شحنتهما متساوية ومختلفة الإشارة فالصيغة NaOH.'
+            },
+            {
+                id: 'i21', section: 'ionic', type: 'mcq',
+                q: 'ما اسم المركب الأيوني الذي له الصيغة الكيميائية <span class="chem">NH<sub>4</sub>Cl</span>؟',
+                options: ['كلوريد الأمونيوم', 'كلوريد النيتروجين', 'أمونيا مائية', 'كلوريد الهيدروجين'],
+                answer: 0,
+                exp: 'NH₄⁺ هي الأمونيوم و Cl⁻ هي الكلوريد، فالمركب كلوريد الأمونيوم.'
+            },
+            {
+                id: 'i22', section: 'ionic', type: 'mcq',
+                q: 'ما الصيغة الكيميائية الصحيحة لمركب "كربونات الكالسيوم"؟',
+                options: ['<span class="chem">CaCO<sub>3</sub></span>', '<span class="chem">Ca<sub>2</sub>CO<sub>3</sub></span>', '<span class="chem">Ca(CO<sub>3</sub>)<sub>2</sub></span>', '<span class="chem">CaC<sub>2</sub>O<sub>3</sub></span>'],
+                answer: 0,
+                exp: 'الكالسيوم +2 والكربونات CO₃²⁻ (-2) فالصيغة CaCO₃.'
+            },
+            {
+                id: 'i23', section: 'ionic', type: 'mcq',
+                q: 'عندما تتحد مجموعة الكبريتات (<span class="chem">SO<sub>4</sub><sup>2−</sup></span>) مع أيون الألومنيوم (<span class="chem">Al<sup>3+</sup></span>)، ما الصيغة الصحيحة للمركب الناتج؟',
+                options: ['<span class="chem">AlSO<sub>4</sub></span>', '<span class="chem">Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></span>', '<span class="chem">Al<sub>3</sub>(SO<sub>4</sub>)<sub>2</sub></span>', '<span class="chem">Al<sub>2</sub>SO<sub>4</sub></span>'],
+                answer: 1,
+                exp: 'بتبادل التكافؤات (2 و 3) تكون الصيغة Al₂(SO₄)₃.'
+            },
+            {
+                id: 'i24', section: 'ionic', type: 'mcq',
+                q: 'ما صيغة مركب "نترات البوتاسيوم"؟',
+                options: ['<span class="chem">KNO<sub>2</sub></span>', '<span class="chem">KNO<sub>3</sub></span>', '<span class="chem">K<sub>2</sub>NO<sub>3</sub></span>', '<span class="chem">K(NO<sub>3</sub>)<sub>2</sub></span>'],
+                answer: 1,
+                exp: 'النترات NO₃⁻ والبوتاسيوم K⁺، فالصيغة KNO₃.'
+            },
+            {
+                id: 'i25', section: 'ionic', type: 'mcq',
+                q: 'ما الاسم العلمي الدقيق للمركب الأيوني الذي صيغته <span class="chem">FeO</span>؟',
+                options: ['أكسيد الحديد (I)', 'أكسيد الحديد (II)', 'أكسيد الحديد (III)', 'أكسيد الحديد الثنائي الأحادي'],
+                answer: 1,
+                exp: 'بما أن الأكسجين -2 فإن شحنة الحديد +2، ويسمى أكسيد الحديد (II).'
+            },
+            {
+                id: 'i26', section: 'ionic', type: 'mcq',
+                q: 'ما الصيغة الكيميائية الصحيحة لمركب "كلوريد النحاس (II)"؟',
+                options: ['<span class="chem">CuCl</span>', '<span class="chem">CuCl<sub>2</sub></span>', '<span class="chem">Cu<sub>2</sub>Cl</span>', '<span class="chem">CuCl<sub>3</sub></span>'],
+                answer: 1,
+                exp: 'النحاس (II) شحنته +2 والكلور -1، فالصيغة CuCl₂.'
+            },
+            {
+                id: 'i27', section: 'ionic', type: 'mcq',
+                q: 'ما شحنة أيون الحديد (<span class="chem">Fe</span>) في مركب أكسيد الحديد (III) (<span class="chem">Fe<sub>2</sub>O<sub>3</sub></span>)؟',
+                options: ['+1', '+2', '+3', '+4'],
+                answer: 2,
+                exp: 'الرقم الروماني (III) يدل مباشرة على أن شحنة الحديد +3.'
+            },
+            {
+                id: 'i28', section: 'ionic', type: 'mcq',
+                q: 'أي من الصيغ التالية تمثل مركب "أكسيد الرصاص (IV)"؟',
+                options: ['<span class="chem">PbO</span>', '<span class="chem">PbO<sub>2</sub></span>', '<span class="chem">Pb<sub>2</sub>O</span>', '<span class="chem">Pb<sub>2</sub>O<sub>3</sub></span>'],
+                answer: 1,
+                exp: 'الرصاص +4 والأكسجين -2، وبعد التبسيط تكون الصيغة PbO₂.'
+            },
+            {
+                id: 'i29', section: 'ionic', type: 'mcq',
+                q: 'عند كتابة صيغة كيميائية لمركب يحتوي على فلز ذي تكافؤات متعددة، ماذا تعني الأرقام الرومانية (مثل II أو III) المكتوبة بجانب اسم الفلز؟',
+                options: ['عدد الذرات الكلي في المركب', 'شحنة الأيون الموجب للفلز', 'عدد إلكترونات التكافؤ الحرة', 'درجة انصهار المركب'],
+                answer: 1,
+                exp: 'الأرقام الرومانية تشير دائماً إلى شحنة الأيون الموجب للفلز الانتقالي.'
+            },
+            {
+                id: 'i30', section: 'ionic', type: 'mcq',
+                q: 'ما الصيغة الصحيحة لمركب "كبريتات النحاس (I)"؟',
+                options: ['<span class="chem">CuSO<sub>4</sub></span>', '<span class="chem">Cu<sub>2</sub>SO<sub>4</sub></span>', '<span class="chem">Cu(SO<sub>4</sub>)<sub>2</sub></span>', '<span class="chem">Cu<sub>3</sub>(SO<sub>4</sub>)<sub>2</sub></span>'],
+                answer: 1,
+                exp: 'النحاس +1 والكبريتات -2، فنحتاج لذرتي نحاس: Cu₂SO₄.'
+            },
+            {
+                id: 'i31', section: 'ionic', type: 'mcq',
+                q: 'ما القوة الكهربائية التي تجذب بين الأيونات ذات الشحنات المختلفة؟',
+                options: ['الرابطة التساهمية', 'الرابطة الأيونية', 'الرابطة الفلزية', 'قوى التشتت'],
+                answer: 1,
+                exp: 'الرابطة الأيونية هي قوة كهروستاتيكية تجذب الأيونات المختلفة في الشحنة.'
+            },
+            {
+                id: 'i32', section: 'ionic', type: 'mcq',
+                q: 'أي المركبات الآتية يحتوي على رابطة أيونية؟',
+                options: ['<span class="chem">H<sub>2</sub>O</span>', '<span class="chem">NaCl</span>', '<span class="chem">CO<sub>2</sub></span>', '<span class="chem">CH<sub>4</sub></span>'],
+                answer: 1,
+                exp: 'NaCl يتكون من فلز (الصوديوم) ولافلز (الكلور) لذا رابطته أيونية، والباقي تساهمية.'
+            },
+            {
+                id: 'i33', section: 'ionic', type: 'mcq',
+                q: 'الأيون الموجب (الكاتيون) ينتج من:',
+                options: ['اكتساب إلكترونات', 'فقد إلكترونات', 'مشاركة إلكترونات', 'فقد بروتونات'],
+                answer: 1,
+                exp: 'عندما تفقد الذرة إلكتروناً أو أكثر تصبح الشحنة الموجبة أكبر من السالبة.'
+            },
+            {
+                id: 'i34', section: 'ionic', type: 'mcq',
+                q: 'ما الصيغة الكيميائية الصحيحة لمركب بروميد المغنيسيوم؟',
+                options: ['<span class="chem">MgBr</span>', '<span class="chem">MgBr<sub>2</sub></span>', '<span class="chem">Mg<sub>2</sub>Br</span>', '<span class="chem">Mg<sub>2</sub>Br<sub>2</sub></span>'],
+                answer: 1,
+                exp: 'المغنيسيوم +2 والبروم -1، فالصيغة الصحيحة MgBr₂.'
+            },
+            {
+                id: 'i35', section: 'ionic', type: 'mcq',
+                q: 'أي من العناصر التالية يميل لتكوين أيون سالب (أنيون)؟',
+                options: ['الصوديوم (<span class="chem">Na</span>)', 'الكلور (<span class="chem">Cl</span>)', 'المغنيسيوم (<span class="chem">Mg</span>)', 'البوتاسيوم (<span class="chem">K</span>)'],
+                answer: 1,
+                exp: 'الكلور لافلز من المجموعة 17 يميل لاكتساب إلكترون وتكوين أيون سالب Cl⁻.'
+            },
+            {
+                id: 'i36', section: 'ionic', type: 'mcq',
+                q: 'الطاقة اللازمة لفصل 1 mol من المركب الأيوني الصلب إلى أيوناته الغازية تسمى:',
+                options: ['طاقة التأين', 'طاقة الشبكة البلورية', 'حرارة التفاعل', 'طاقة التنشيط'],
+                answer: 1,
+                exp: 'طاقة الشبكة البلورية مقياس لقوة الروابط الأيونية في البلورة.'
+            },
+            {
+                id: 'i37', section: 'ionic', type: 'mcq',
+                q: 'ما صيغة أكسيد الألومنيوم؟',
+                options: ['<span class="chem">AlO</span>', '<span class="chem">Al<sub>2</sub>O<sub>3</sub></span>', '<span class="chem">Al<sub>3</sub>O<sub>2</sub></span>', '<span class="chem">AlO<sub>2</sub></span>'],
+                answer: 1,
+                exp: 'الألمنيوم +3 والأكسجين -2، فالصيغة Al₂O₃.'
+            },
+            {
+                id: 'i38', section: 'ionic', type: 'mcq',
+                q: 'الأيون الذي يتكون من ذرة واحدة مشحونة يسمى:',
+                options: ['أيون عديد الذرات', 'أيون فريدي', 'أيون أحادي الذرة', 'مركب تساهمي'],
+                answer: 2,
+                exp: 'الأيون أحادي الذرة يتكون من ذرة واحدة فقط مثل Na⁺ أو Cl⁻.'
+            },
+            {
+                id: 'i39', section: 'ionic', type: 'mcq',
+                q: 'أي الأيونات العديدة الذرات التالية شحنته سالبة أحادية؟',
+                options: ['النترات <span class="chem">NO<sub>3</sub><sup>−</sup></span>', 'الكبريتات <span class="chem">SO<sub>4</sub><sup>2−</sup></span>', 'الفوسفات <span class="chem">PO<sub>4</sub><sup>3−</sup></span>', 'الأمونيوم <span class="chem">NH<sub>4</sub><sup>+</sup></span>'],
+                answer: 0,
+                exp: 'النترات NO₃⁻ شحنتها -1.'
+            },
+            {
+                id: 'i40', section: 'ionic', type: 'mcq',
+                q: 'صيغة كربونات الصوديوم هي:',
+                options: ['<span class="chem">NaCO<sub>3</sub></span>', '<span class="chem">Na<sub>2</sub>CO<sub>3</sub></span>', '<span class="chem">Na<sub>3</sub>CO<sub>3</sub></span>', '<span class="chem">Na(CO<sub>3</sub>)<sub>2</sub></span>'],
+                answer: 1,
+                exp: 'الصوديوم +1 والكربونات -2، فالصيغة Na₂CO₃.'
+            },
+            {
+                id: 'i41', section: 'ionic', type: 'mcq',
+                q: 'تكون طاقة الشبكة البلورية أكبر كلما كان حجم الأيونات:',
+                options: ['أكبر وشحنتها أقل', 'أصغر وشحنتها أكبر', 'أكبر وشحنتها أكبر', 'أصغر وشحنتها أقل'],
+                answer: 1,
+                exp: 'وفق قانون كولوم، تزداد قوة التجاذب (وطاقة الشبكة) كلما صغر حجم الأيونات وزادت شحنتها.'
+            },
+            {
+                id: 'i42', section: 'ionic', type: 'mcq',
+                q: 'ما التوزيع الإلكتروني لأيون الكبريتيد (<span class="chem">S<sup>2−</sup></span>) علماً بأن العدد الذري للكبريت هو 16؟',
+                options: ['<span class="chem">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>4</sup></span>', '<span class="chem">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>2</sup></span>', '<span class="chem">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup></span>', '<span class="chem">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup></span>'],
+                answer: 3,
+                exp: 'الكبريت يمتلك 16 إلكتروناً ويكتسب 2 ليصبح 18 إلكتروناً مثل الأرجون.'
+            },
+            {
+                id: 'i43', section: 'ionic', type: 'mcq',
+                q: 'ما الصيغة الكيميائية للمركب الأيوني الناتج عن اتحاد أيونات المغنيسيوم (<span class="chem">Mg<sup>2+</sup></span>) وأيونات النترات (<span class="chem">NO<sub>3</sub><sup>−</sup></span>)؟',
+                options: ['<span class="chem">MgNO<sub>3</sub></span>', '<span class="chem">Mg(NO<sub>3</sub>)<sub>2</sub></span>', '<span class="chem">Mg<sub>2</sub>NO<sub>3</sub></span>', '<span class="chem">Mg<sub>3</sub>(NO<sub>3</sub>)<sub>2</sub></span>'],
+                answer: 1,
+                exp: 'نحتاج لمجموعتين من النترات لموازنة شحنة المغنيسيوم (+2).'
+            },
+            {
+                id: 'i44', section: 'ionic', type: 'mcq',
+                q: 'أيُّ المركبات الأيونية التالية يمتلك طاقة شبكة بلورية أعلى نظرياً وفقاً لقانون كولوم؟',
+                options: ['<span class="chem">NaCl</span>', '<span class="chem">KBr</span>', '<span class="chem">KI</span>', '<span class="chem">CaO</span>'],
+                answer: 3,
+                exp: 'شحنة أيونات Ca²⁺ و O²⁻ هي الأكبر (+2 و -2) مقارنة بباقي المركبات (+1 و -1).'
+            },
+            {
+                id: 'i45', section: 'ionic', type: 'mcq',
+                q: 'لماذا لا توصل المركبات الأيونية الصلبة التيار الكهربائي بينما توصله عند صهرها أو إذابتها في الماء؟',
+                options: ['لتحرر الأيونات وحركتها', 'لأنها تفقد إلكتروناتها', 'لتحولها إلى فلزات', 'لزيادة كثافتها'],
+                answer: 0,
+                exp: 'في الحالة الصلبة تكون الأيونات مقيدة، وعند الذوبان أو الصهر تتحرر وتتحرك ناقلة للتيار.'
+            },
+            {
+                id: 'i46', section: 'ionic', type: 'mcq',
+                q: 'تفسِّر نظرية بحر الإلكترونات قابلية الفلزات للطرق والسحب بأن إلكترونات التكافؤ:',
+                options: ['ثابتة في مواقع محددة', 'متحركة وتمنع التنافر', 'تنتقل إلى اللافلزات', 'تتجمع في نواة الذرة'],
+                answer: 1,
+                exp: 'الإلكترونات الحرة تعمل كوسادة تمنع تنافر الأيونات الموجبة عند انزلاق الطبقات.'
+            },
+            {
+                id: 'i47', section: 'ionic', type: 'mcq',
+                q: 'تُصنَّف السبيكة الناتجة عن إحلال بعض ذرات النحاس بذرات الزنك في الشبكة البلورية بأنها سبيكة:',
+                options: ['بينية', 'أيونية', 'إحلالية', 'تساهمية'],
+                answer: 2,
+                exp: 'لأن ذرات النحاس والزنك متقاربة في الحجم تحل محل بعضها في الشبكة البلورية.'
+            },
+            {
+                id: 'i48', section: 'ionic', type: 'mcq',
+                q: 'تُسمَّى الرابطة التي تنشأ نتيجة تجاذب الأيونات الموجبة للفلزات مع الإلكترونات الحرة المنتشرة حولها بـ:',
+                options: ['الرابطة الفلزية', 'الرابطة الأيونية', 'الرابطة التساهمية', 'الرابطة التناسقية'],
+                answer: 0,
+                exp: 'هذا هو تعريف الرابطة الفلزية.'
+            },
+            {
+                id: 'i49', section: 'ionic', type: 'mcq',
+                q: 'أيُّ الفلزات التالية يتوقع أن يمتلك رابطة فلزية أقوى ودرجة انصهار أعلى ضمن المجموعة الأولى (1A)؟',
+                options: ['<span class="chem">Na</span>', '<span class="chem">Li</span>', '<span class="chem">K</span>', '<span class="chem">Rb</span>'],
+                answer: 1,
+                exp: 'الليثيوم Li هو الأصغر حجماً في المجموعة 1A لذا فتجاذبه مع بحر الإلكترونات هو الأقوى.'
+            },
+            {
+                id: 'i50', section: 'ionic', type: 'mcq',
+                q: 'الفولاذ سبيكة تتكون بإدخال ذرات الكربون الصغيرة في الفراغات بين ذرات الحديد الكبيرة، لذا تُصنف بأنها سبيكة:',
+                options: ['بينية', 'إحلالية', 'متجانسة سائلة', 'مركب أيوني'],
+                answer: 0,
+                exp: 'السبيكة البينية تتكون بإدخال ذرات صغيرة في الفراغات البينية لذرات أكبر.'
+            },
+            {
+                id: 'i51', section: 'ionic', type: 'mcq',
+                q: 'أيُّ الخواص التالية لا تُعدُّ من خواص المركبات الأيونية؟',
+                options: ['الهشاشة عند الطرق', 'ارتفاع درجة الانصهار', 'الليونة وسهولة التشكيل', 'التوصيل الكهربائي لمحاليلها'],
+                answer: 2,
+                exp: 'الليونة وسهولة التشكيل من خواص الفلزات وليست المركبات الأيونية الهشة.'
+            },
+            {
+                id: 'i52', section: 'ionic', type: 'mcq',
+                q: 'ما الصيغة الكيميائية الصحيحة لمركب فوسفات الكالسيوم المتكوِّن من أيونات <span class="chem">Ca<sup>2+</sup></span> و <span class="chem">PO<sub>4</sub><sup>3−</sup></span>؟',
+                options: ['<span class="chem">Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></span>', '<span class="chem">Ca<sub>2</sub>(PO<sub>4</sub>)<sub>3</sub></span>', '<span class="chem">CaPO<sub>4</sub></span>', '<span class="chem">Ca<sub>3</sub>PO<sub>4</sub></span>'],
+                answer: 0,
+                exp: 'بتبادل التكافؤات (2 و 3) تكون الصيغة Ca₃(PO₄)₂.'
+            },
+            {
+                id: 'i53', section: 'ionic', type: 'mcq',
+                q: 'ما الاسم الكيميائي الصحيح للمركب الأيوني ذي الصيغة <span class="chem">Cu(NO<sub>3</sub>)<sub>2</sub></span>؟',
+                options: ['نترات النحاس (I)', 'نترات النحاس (II)', 'نيتريت النحاس (II)', 'نيتريد النحاس (II)'],
+                answer: 1,
+                exp: 'مجموعتا نترات (-1×2 = -2) تعني أن النحاس شحنته +2.'
+            },
+            {
+                id: 'i54', section: 'ionic', type: 'mcq',
+                q: 'أيُّ المركبات الأيونية التالية يمتلك أقل طاقة شبكة بلورية نظرياً بسبب كبر حجم أيوناته؟',
+                options: ['<span class="chem">LiF</span>', '<span class="chem">NaCl</span>', '<span class="chem">KBr</span>', '<span class="chem">CsI</span>'],
+                answer: 3,
+                exp: 'Cs⁺ و I⁻ هما الأكبر حجماً لذا تقل قوة التجاذب وطاقة الشبكة.'
+            },
+            {
+                id: 'i55', section: 'ionic', type: 'mcq',
+                q: 'يُطلق على أبسط نسبة عددية صحيحة للأيونات في المركب الأيوني اسم:',
+                options: ['الجزيء التساهمي', 'وحدة الصيغة الكيميائية', 'الصيغة البنائية', 'الشبكة الفلزية'],
+                answer: 1,
+                exp: 'المركبات الأيونية لا توجد كجزيئات منفصلة بل توصف بوحدة الصيغة الكيميائية.'
+            },
+            {
+                id: 'i56', section: 'ionic', type: 'mcq',
+                q: 'تُعدُّ سبيكة البرونز (المكوَّنة من النحاس والقصدير) مثالاً على السبائك:',
+                options: ['البينية', 'الأيونية', 'الإحلالية', 'التساهمية'],
+                answer: 2,
+                exp: 'البرونز سبيكة إحلالية لأن ذرات النحاس والقصدير تحل محل بعضها.'
+            },
+            {
+                id: 'i57', section: 'ionic', type: 'mcq',
+                q: 'أيُّ الأيونات الأكسجينية التالية يحتوي على عدد أكبر من ذرات الأكسجين؟',
+                options: ['البيركلورات <span class="chem">ClO<sub>4</sub><sup>−</sup></span>', 'الكلورات <span class="chem">ClO<sub>3</sub><sup>−</sup></span>', 'الكلوريت <span class="chem">ClO<sub>2</sub><sup>−</sup></span>', 'الهيبوكلوريت <span class="chem">ClO<sup>−</sup></span>'],
+                answer: 0,
+                exp: 'البادئة "بير" تدل على أكبر عدد من ذرات الأكسجين (4 ذرات).'
+            },
+            {
+                id: 'i58', section: 'ionic', type: 'mcq',
+                q: 'أيُّ المركبات التالية لا يوصل التيار الكهربائي في حالته الصلبة ولا عند إذابته في الماء؟',
+                options: ['كلوريد الصوديوم (<span class="chem">NaCl</span>)', 'بروميد البوتاسيوم (<span class="chem">KBr</span>)', 'السكروز (<span class="chem">C<sub>12</sub>H<sub>22</sub>O<sub>11</sub></span>)', 'نترات المغنيسيوم <span class="chem">Mg(NO<sub>3</sub>)<sub>2</sub></span>'],
+                answer: 2,
+                exp: 'السكروز مركب تساهمي (سكر) لا يتأين في الماء ولا يوصل الكهرباء.'
+            },
+
+            // --- SECTION 3: STOICHIOMETRY (MCQ) ---
+            {
+                id: 's1', section: 'stoich', type: 'mcq',
+                q: 'أيُّ العبارات التالية تصف بدقة مفهوم الحسابات الكيميائية؟',
+                options: ['تحديد سرعة التفاعل الكيميائي', 'قياس كميات المواد المتفاعلة والناتجة', 'دراسة أشكال الجزيئات', 'قياس حرارة الاحتراق فقط'],
+                answer: 1,
+                exp: 'الحسابات الكيميائية هي دراسة العلاقات الكمية بين المواد المتفاعلة والناتجة.'
+            },
+            {
+                id: 's2', section: 'stoich', type: 'mcq',
+                q: 'في التفاعل الموزون: <span class="chem">2H<sub>2</sub>(g) + O<sub>2</sub>(g) ⟶ 2H<sub>2</sub>O(g)</span> ، ما النسبة المولية بين <span class="chem">H<sub>2</sub></span> و <span class="chem">H<sub>2</sub>O</span> على الترتيب؟',
+                options: ['1 : 2', '2 : 1', '2 : 2', '1 : 1'],
+                answer: 2,
+                exp: 'معامل H₂ هو 2 ومعامل H₂O هو 2، لذا النسبة المولية 2 : 2.'
+            },
+            {
+                id: 's3', section: 'stoich', type: 'mcq',
+                q: 'كم عدد مولات الأمونيا (<span class="chem">NH<sub>3</sub></span>) الناتجة من تفاعل <span class="chem">6.0 mol</span> من <span class="chem">H<sub>2</sub></span> مع وفرة من النيتروجين وفق المعادلة: <span class="chem">N<sub>2</sub> + 3H<sub>2</sub> ⟶ 2NH<sub>3</sub></span>؟',
+                options: ['6.0 mol', '9.0 mol', '2.0 mol', '4.0 mol'],
+                answer: 3,
+                exp: '6.0 × (2/3) = 4.0 mol من NH₃.'
+            },
+            {
+                id: 's4', section: 'stoich', type: 'mcq',
+                q: 'ما الكتلة المولية لمركب كربونات الكالسيوم (<span class="chem">CaCO<sub>3</sub></span>) علماً بأن: Ca=40.08 ، C=12.01 ، O=16.00؟',
+                options: ['100.09 g/mol', '68.09 g/mol', '84.09 g/mol', '116.09 g/mol'],
+                answer: 0,
+                exp: '40.08 + 12.01 + (3×16.00) = 100.09 g/mol.'
+            },
+            {
+                id: 's5', section: 'stoich', type: 'mcq',
+                q: 'لتحويل كتلة مادة معلومة (g) من المادة A إلى عدد مولات المادة B في تفاعل كيميائي، فإن الخطوات الصحيحة هي:',
+                options: ['كتلة A ⟶ كتلة B ⟶ مولات B', 'كتلة A ⟶ مولات A ⟶ مولات B', 'مولات A ⟶ كتلة A ⟶ مولات B', 'كتلة A ⟶ مولات B ⟶ مولات A'],
+                answer: 1,
+                exp: 'نحول أولاً كتلة A إلى مولات A بالقسمة على الكتلة المولية، ثم نستخدم النسبة المولية لإيجاد مولات B.'
+            },
+            {
+                id: 's6', section: 'stoich', type: 'mcq',
+                q: 'في التفاعل: <span class="chem">Zn + 2HCl ⟶ ZnCl<sub>2</sub> + H<sub>2</sub></span> ، إذا أُضيف 1.0 mol من Zn إلى 1.0 mol من HCl، فإن المادة المحددة للتفاعل هي:',
+                options: ['Zn', 'ZnCl₂', 'HCl', 'H₂'],
+                answer: 2,
+                exp: 'كل 1 mol من Zn يحتاج 2 mol من HCl، وبما أنه لا يتوفر إلا 1 mol من HCl فهو المادة المحددة.'
+            },
+            {
+                id: 's7', section: 'stoich', type: 'mcq',
+                q: 'أيُّ العبارات التالية تصف المادة الفائضة في تفاعل كيميائي؟',
+                options: ['تُستهلك كلياً أثناء التفاعل', 'تحدد كمية الناتج المتكون', 'تُضاف بعد انتهاء التفاعل', 'تتبقى منها كمية بعد التفاعل'],
+                answer: 3,
+                exp: 'المادة الفائضة لا تُستهلك كلياً وتتبقى منها كمية بعد انتهاء التفاعل.'
+            },
+            {
+                id: 's8', section: 'stoich', type: 'mcq',
+                q: 'إذا كان الناتج الفعلي لتفاعل ما 18.0 g والمردود النظري 24.0 g، فما نسبة المردود المئوية؟',
+                options: ['75.0%', '80.0%', '60.0%', '133.3%'],
+                answer: 0,
+                exp: '(18.0 / 24.0) × 100 = 75.0%.'
+            },
+            {
+                id: 's9', section: 'stoich', type: 'mcq',
+                q: 'أيُّ الصيغ الكيميائية التالية تُعدُّ صيغة أولية؟',
+                options: ['<span class="chem">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></span>', '<span class="chem">H<sub>2</sub>O<sub>2</sub></span>', '<span class="chem">CH<sub>2</sub>O</span>', '<span class="chem">C<sub>2</sub>H<sub>4</sub></span>'],
+                answer: 2,
+                exp: 'CH₂O هي أبسط نسبة عددية صحيحة ولا يمكن تبسيطها أكثر.'
+            },
+            {
+                id: 's10', section: 'stoich', type: 'mcq',
+                q: 'إذا كانت الصيغة الأولية لمركب هي <span class="chem">CH</span> وكتلته المولية الجزيئية 78.11 g/mol (كتلة الصيغة الأولية 13.02)، فما صيغته الجزيئية؟',
+                options: ['<span class="chem">C<sub>2</sub>H<sub>2</sub></span>', '<span class="chem">C<sub>3</sub>H<sub>3</sub></span>', '<span class="chem">C<sub>4</sub>H<sub>4</sub></span>', '<span class="chem">C<sub>6</sub>H<sub>6</sub></span>'],
+                answer: 3,
+                exp: 'n = 78.11 / 13.02 = 6، إذن الصيغة الجزيئية C₆H₆ (البنزين).'
+            },
+            {
+                id: 's11', section: 'stoich', type: 'mcq',
+                q: 'ما عدد النسب المولية الممكنة لتفاعل كيميائي يحتوي على 3 مواد بمعاملات مختلفة؟',
+                options: ['3', '9', '6', '2'],
+                answer: 2,
+                exp: 'القانون: n(n-1) = 3(2) = 6 نسب مولية.'
+            },
+            {
+                id: 's12', section: 'stoich', type: 'mcq',
+                q: 'وفق المعادلة: <span class="chem">2KClO<sub>3</sub> ⟶ 2KCl + 3O<sub>2</sub></span> ، كم مولاً من O₂ ينتج عن تفكك 4.0 mol من KClO₃؟',
+                options: ['4.0 mol', '3.0 mol', '2.0 mol', '6.0 mol'],
+                answer: 3,
+                exp: '4.0 × (3/2) = 6.0 mol من O₂.'
+            },
+            {
+                id: 's13', section: 'stoich', type: 'mcq',
+                q: 'في التفاعل: <span class="chem">2Al + 3Cl<sub>2</sub> ⟶ 2AlCl<sub>3</sub></span> ، إذا تفاعل 2.0 mol من Al مع 2.4 mol من Cl₂، فما عدد مولات AlCl₃ الناتجة؟',
+                options: ['1.6 mol', '2.0 mol', '2.4 mol', '3.6 mol'],
+                answer: 0,
+                exp: 'Cl₂ هو المادة المحددة؛ 2.4 × (2/3) = 1.6 mol من AlCl₃.'
+            },
+            {
+                id: 's14', section: 'stoich', type: 'mcq',
+                q: 'ما مقدار المادة الفائضة المتبقية من Al في السؤال السابق؟',
+                options: ['1.6 mol', '0.4 mol', '0.8 mol', '1.0 mol'],
+                answer: 1,
+                exp: 'المستهلك من Al = 1.6 mol، والمتبقي = 2.0 - 1.6 = 0.4 mol.'
+            },
+            {
+                id: 's15', section: 'stoich', type: 'mcq',
+                q: 'إذا كان المردود النظري 50.0 g ونسبة المردود المئوية 80.0%، فما مقدار المردود الفعلي؟',
+                options: ['62.5 g', '30.0 g', '40.0 g', '45.0 g'],
+                answer: 2,
+                exp: 'المردود الفعلي = 50.0 × 0.80 = 40.0 g.'
+            },
+            {
+                id: 's16', section: 'stoich', type: 'mcq',
+                q: 'ما عدد مولات الماء (<span class="chem">H<sub>2</sub>O</span>) الموجودة في 1.0 mol من كبريتات النحاس المائية (<span class="chem">CuSO<sub>4</sub>·5H<sub>2</sub>O</span>)؟',
+                options: ['1.0 mol', '4.0 mol', '9.0 mol', '5.0 mol'],
+                answer: 3,
+                exp: 'الرقم 5 قبل H₂O يدل على وجود 5 مولات من ماء التبلور.'
+            },
+            {
+                id: 's17', section: 'stoich', type: 'mcq',
+                q: 'أيُّ القوانين الأساسية التالية تعتمد عليه جميع الحسابات الكيميائية في المعادلات الموزونة؟',
+                options: ['قانون حفظ الكتلة', 'قانون بويل للغازات', 'قانون شارل', 'قانون الانعكاس'],
+                answer: 0,
+                exp: 'تعتمد المعادلات الموزونة على قانون حفظ الكتلة.'
+            },
+            {
+                id: 's18', section: 'stoich', type: 'mcq',
+                q: 'في التفاعل: <span class="chem">4Fe + 3O<sub>2</sub> ⟶ 2Fe<sub>2</sub>O<sub>3</sub></span> ، ما النسبة المولية بين O₂ و Fe₂O₃ على الترتيب؟',
+                options: ['4 : 2', '3 : 2', '2 : 3', '4 : 3'],
+                answer: 1,
+                exp: 'معامل O₂ هو 3 ومعامل Fe₂O₃ هو 2.'
+            },
+            {
+                id: 's19', section: 'stoich', type: 'mcq',
+                q: 'ما عدد النسب المولية الممكنة لتفاعل كيميائي يتضمن 4 مواد بمعاملات مختلفة؟',
+                options: ['6', '8', '12', '16'],
+                answer: 2,
+                exp: 'n(n-1) = 4 × 3 = 12 نسبة مولية.'
+            },
+            {
+                id: 's20', section: 'stoich', type: 'mcq',
+                q: 'ما الكتلة المولية لمركب حمض الكبريتيك (<span class="chem">H<sub>2</sub>SO<sub>4</sub></span>) علماً بأن H=1.01 ، S=32.07 ، O=16.00؟',
+                options: ['49.08 g/mol', '82.09 g/mol', '98.09 g/mol', '66.08 g/mol'],
+                answer: 2,
+                exp: '(2×1.01) + 32.07 + (4×16.00) = 98.09 g/mol.'
+            },
+            {
+                id: 's21', section: 'stoich', type: 'mcq',
+                q: 'ما التركيب النسبي المئوي لعنصر الكربون في غاز الميثان (<span class="chem">CH<sub>4</sub></span>) علماً بأن C=12.01 و H=1.01؟',
+                options: ['25.1%', '50.0%', '74.8%', '85.6%'],
+                answer: 2,
+                exp: 'الكتلة المولية = 16.05، ونسبة الكربون = (12.01/16.05)×100 ≈ 74.8%.'
+            },
+            {
+                id: 's22', section: 'stoich', type: 'mcq',
+                q: 'ما الاسم الكيميائي الصحيح للملح المائي ذي الصيغة <span class="chem">CaCl<sub>2</sub>·2H<sub>2</sub>O</span>؟',
+                options: ['كلوريد الكالسيوم أحادي الماء', 'كلوريد الكالسيوم ثنائي الماء', 'كلوريد الكالسيوم ثلاثي الماء', 'كلوريد الكالسيوم خماسي الماء'],
+                answer: 1,
+                exp: 'العدد 2 يُسمى ثنائي، لذا يُسمى ثنائي الماء.'
+            },
+            {
+                id: 's23', section: 'stoich', type: 'mcq',
+                q: 'عند تسخين 5.00 g من ملح مائي تبقّى 3.20 g من الملح اللامائي، ما كتلة ماء التبلور المتبخر؟',
+                options: ['1.80 g', '2.20 g', '3.20 g', '8.20 g'],
+                answer: 0,
+                exp: 'كتلة الماء = 5.00 - 3.20 = 1.80 g.'
+            },
+            {
+                id: 's24', section: 'stoich', type: 'mcq',
+                q: 'أيُّ الاستخدامات التالية يعتمد على قدرة الأملاح اللامائية على امتصاص رطوبة الهواء؟',
+                options: ['استخدامها كمواد مجففة لحفظ الأجهزة الإلكترونية من الرطوبة', 'استخدامها كوقود في محركات الاحتراق', 'استخدامها في صناعة السبائك الفلزية', 'استخدامها كعوامل مختزلة في البطاريات'],
+                answer: 0,
+                exp: 'تُستخدم الأملاح اللامائية كمواد مجففة لامتصاص الرطوبة.'
+            },
+
+            // --- SECTION 4: TRUE / FALSE ---
+            { id: 'tf1', section: 'tf', type: 'tf', q: 'تتميز الفلزات القلوية (المجموعة 1) بأنها شديدة التفاعل الكيميائي.', answer: true, exp: 'صواب: لأن لديها إلكترون تكافؤ واحد فقط سهل الفقد.' },
+            { id: 'tf2', section: 'tf', type: 'tf', q: 'يقل نصف القطر الذري عند الانتقال من أعلى إلى أسفل داخل المجموعة الواحدة.', answer: false, exp: 'خطأ: يزداد نصف القطر الذري لزيادة عدد مستويات الطاقة الرئيسية.' },
+            { id: 'tf3', section: 'tf', type: 'tf', q: 'تتكون الفئة <span class="chem">p</span> في الجدول الدوري من 6 مجموعات لأن المستوى الفرعي p يتسع لـ 6 إلكترونات.', answer: true, exp: 'صواب: المجموعات من 13 إلى 18.' },
+            { id: 'tf4', section: 'tf', type: 'tf', q: 'تُعرف عناصر المجموعة 18 باسم "الغازات النبيلة" وهي خاملة كيميائياً غالباً لامتلاء مستواها الأخير.', answer: true, exp: 'صواب: استقرار توزيعها الإلكتروني يجعلها قليلة النشاط.' },
+            { id: 'tf5', section: 'tf', type: 'tf', q: 'تزداد طاقة التأين عموماً عند الانتقال من أعلى إلى أسفل داخل المجموعة الواحدة.', answer: false, exp: 'خطأ: تقل طاقة التأين لزيادة الحجم الذري وبعد إلكترونات التكافؤ عن النواة.' },
+            { id: 'tf6', section: 'tf', type: 'tf', q: 'عناصر الفئة <span class="chem">s</span> تشمل المجموعتين 1 و 2 إضافة إلى عنصر الهيليوم.', answer: true, exp: 'صواب: لأن الهيليوم توزيعه 1s².' },
+            { id: 'tf7', section: 'tf', type: 'tf', q: 'عند تسمية المركب الأيوني، يُذكر اسم الأيون الموجب أولاً ثم يليه اسم الأيون السالب في اللغة العربية.', answer: false, exp: 'خطأ: في اللغة العربية يُذكر الأيون السالب أولاً ثم الموجب (مثل: كلوريد الصوديوم).' },
+            { id: 'tf8', section: 'tf', type: 'tf', q: 'الأيونات الانتقالية (مثل الحديد والنحاس) تمتلك دائماً حالة أكسدة واحدة ثابتة لا تتغير.', answer: false, exp: 'خطأ: تمتلك أكثر من حالة أكسدة (مثلاً الحديد +2 و +3).' },
+            { id: 'tf9', section: 'tf', type: 'tf', q: 'تمتاز المركبات الأيونية في الحالة الصلبة بقدرتها الفائقة على توصيل الكهرباء.', answer: false, exp: 'خطأ: لا توصل الكهرباء في الحالة الصلبة، بل عند صهرها أو إذابتها في الماء.' },
+            { id: 'tf10', section: 'tf', type: 'tf', q: 'شحنة أيون عناصر المجموعة الأولى (الفلزات القلوية) هي +2.', answer: false, exp: 'خطأ: شحنتها +1.' },
+            { id: 'tf11', section: 'tf', type: 'tf', q: 'تُكتب الأقواس حول الأيونات عديدة الذرات فقط عندما نحتاج للضرب في معامل يزيد عن واحد في الصيغة.', answer: true, exp: 'صواب: مثل Ca(OH)₂.' },
+            { id: 'tf12', section: 'tf', type: 'tf', q: 'الصيغة الكيميائية لمركب نترات الأمونيوم هي <span class="chem">NH<sub>4</sub>NO<sub>3</sub></span>.', answer: true, exp: 'صواب.' },
+            { id: 'tf13', section: 'tf', type: 'tf', q: 'البلورات الأيونية هشة وتتكسر بسهولة عند طرقها بسبب التنافر بين الأيونات المتشابهة الشحنة.', answer: true, exp: 'صواب.' },
+            { id: 'tf14', section: 'tf', type: 'tf', q: 'طاقة الشبكة البلورية لمركب <span class="chem">NaCl</span> أكبر من طاقة الشبكة البلورية لمركب <span class="chem">MgCl<sub>2</sub></span>.', answer: false, exp: 'خطأ: شحنة المغنيسيوم +2 أعلى من الصوديوم +1، فتكون طاقة شبكة MgCl₂ أكبر.' },
+            { id: 'tf15', section: 'tf', type: 'tf', q: 'الصيغة الكيميائية لمركب "هيدروكسيد الأمونيوم" هي <span class="chem">NH<sub>4</sub>OH</span>.', answer: true, exp: 'صواب.' },
+
+            // --- SECTION 5: ESSAY & APPLICATIONS (INCLUDING IMAGES) ---
+            {
+                id: 'e1', section: 'essay', type: 'essay',
+                q: 'علل: يقل الحجم الذري عند الانتقال من اليسار إلى اليمين عبر الدورة الواحدة في الجدول الدوري؟',
+                modelAnswer: 'بسبب زيادة الشحنة الموجبة للنواة (زيادة العدد الذري) مع بقاء عدد مستويات الطاقة ثابتاً، مما يزيد قوة جذب النواة لإلكترونات التكافؤ نحوها فيقل الحجم الذري.'
+            },
+            {
+                id: 'e2', section: 'essay', type: 'essay',
+                q: 'عرّف المصطلحات التالية: طاقة التأين، القاعدة الثمانية، الكهروسالبية.',
+                modelAnswer: '• <strong>طاقة التأين:</strong> الطاقة اللازمة لانتزاع إلكترون من ذرة العنصر في الحالة الغازية.<br>• <strong>القاعدة الثمانية:</strong> ميل الذرات إلى فقد أو اكتساب أو مشاركة الإلكترونات للوصول إلى 8 إلكترونات تكافؤ.<br>• <strong>الكهروسالبية:</strong> قدرة ذرة العنصر على جذب إلكترونات الرابطة الكيميائية نحوها.'
+            },
+            {
+                id: 'e3', section: 'essay', type: 'essay',
+                q: 'علل: تتميز الغازات النبيلة بقيم كهروسالبية منخفضة جداً (أو لا توجد لها قيم محددة)؟',
+                modelAnswer: 'لأن مستواها الأخير ممتلئ بالإلكترونات (مستقرة)، فلا تميل لتكوين روابط كيميائية أو جذب إلكترونات.'
+            },
+            {
+                id: 'e4', section: 'essay', type: 'essay',
+                q: 'رتب العناصر التالية تصاعدياً حسب الحجم الذري (من الأصغر إلى الأكبر): <span class="chem">F, Cl, Br</span> (تقع في المجموعة 17).',
+                modelAnswer: 'الترتيب من الأصغر إلى الأكبر: <strong><span class="chem">F &lt; Cl &lt; Br</span></strong><br>لأن الحجم الذري يزداد عند النزول من أعلى إلى أسفل في المجموعة الواحدة.'
+            },
+            {
+                id: 'e5', section: 'essay', type: 'essay',
+                q: 'حدد التوزيع الإلكتروني، ورقم الدورة، ورقم المجموعة، والفئة لعنصر الكلور <span class="chem">₁₇Cl</span>؟',
+                modelAnswer: '• التوزيع الإلكتروني: <span class="chem">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup></span><br>• رقم الدورة: <strong>3</strong><br>• رقم المجموعة: <strong>17</strong> (7 إلكترونات تكافؤ)<br>• الفئة: <strong>p</strong>'
+            },
+            {
+                id: 'e6', section: 'essay', type: 'essay',
+                q: 'حدد التوزيع الإلكتروني، وإلكترونات التكافؤ، ورقم الدورة، والمجموعة لعنصر الصوديوم <span class="chem">₁₁Na</span>؟',
+                modelAnswer: '• التوزيع الإلكتروني: <span class="chem">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup></span><br>• إلكترونات التكافؤ: <strong>1</strong> (التكافؤ: +1)<br>• رقم الدورة: <strong>3</strong> | رقم المجموعة: <strong>1</strong> | التمثيل النقطي: نقطة واحدة بجانب <span class="chem">Na</span>.'
+            },
+            {
+                id: 'e7', section: 'essay', type: 'essay',
+                q: 'من الصورة المرفقة: حدد التوزيع الإلكتروني ورقم الدورة والمجموعة للألمنيوم <span class="chem">₁₃Al</span> والكبريت <span class="chem">₁₆S</span>؟',
+                modelAnswer: '• <strong><span class="chem">₁₃Al</span>:</strong> <span class="chem">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>1</sup></span> ← الدورة 3 | المجموعة 13 | إلكترونات التكافؤ = 3.<br>• <strong><span class="chem">₁₆S</span>:</strong> <span class="chem">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>4</sup></span> ← الدورة 3 | المجموعة 16.'
+            },
+            {
+                id: 'e8', section: 'essay', type: 'essay',
+                q: 'من الصورة المرفقة: ما تردد أشعة سينية طولها الموجي <span class="chem">λ = 90 m</span>؟ (سرعة الضوء <span class="chem">c = 3×10<sup>8</sup> m/s</span>)',
+                modelAnswer: 'القانون: <span class="chem">f = c / λ</span><br>التعويض: <span class="chem">f = (3 × 10<sup>8</sup>) / 90 ≈ <strong>3.33 × 10<sup>6</sup> Hz</strong></span>'
+            },
+            {
+                id: 'e9', section: 'essay', type: 'essay',
+                q: 'من الصورة المرفقة: ما طاقة الفوتون لشعاع تردده <span class="chem">ν = 70 Hz</span>؟ (ثابت بلانك <span class="chem">h = 6.626×10<sup>−34</sup> J·s</span>)',
+                modelAnswer: 'القانون: <span class="chem">E = h × ν</span><br>التعويض: <span class="chem">E = (6.626 × 10<sup>−34</sup>) × 70 ≈ <strong>4.64 × 10<sup>−32</sup> J</strong></span>'
+            }
+        ];
+
+        // ================= APP STATE =================
+        let currentSection = 'all';
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let scoreCorrect = 0;
+        let scoreWrong = 0;
+        let mistakes = [];
+
+        // Initialize counts on home screen
+        function initCounts() {
+            document.getElementById('totalCount').textContent = QUESTIONS.length;
+            ['periodic', 'ionic', 'stoich', 'tf', 'essay'].forEach(sec => {
+                const count = QUESTIONS.filter(q => q.section === sec).length;
+                const el = document.getElementById(`count-${sec}`);
+                if (el) el.textContent = `${count} سؤال`;
+            });
+        }
+
+        function hideAllViews() {
+            ['homeView', 'quizView', 'resultsView', 'summariesView'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+        }
+
+        function goHome() {
+            hideAllViews();
+            document.getElementById('homeView').classList.remove('hidden');
+            document.getElementById('homeBtn').classList.add('hidden');
+        }
+
+        function openSummaries() {
+            hideAllViews();
+            document.getElementById('summariesView').classList.remove('hidden');
+            document.getElementById('homeBtn').classList.remove('hidden');
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startQuiz(section) {
+            currentSection = section;
+            let pool = section === 'all' ? [...QUESTIONS] : QUESTIONS.filter(q => q.section === section);
+            if (document.getElementById('shuffleToggle').checked) {
+                pool = shuffleArray(pool);
+            }
+            activeQuestions = pool;
+            currentIndex = 0;
+            scoreCorrect = 0;
+            scoreWrong = 0;
+            mistakes = [];
+
+            hideAllViews();
+            document.getElementById('quizView').classList.remove('hidden');
+            document.getElementById('homeBtn').classList.remove('hidden');
+            document.getElementById('quizSectionBadge').textContent = SECTION_NAMES[section] || section;
+            document.getElementById('totalQNum').textContent = activeQuestions.length;
+            updateScores();
+            renderQuestion();
+        }
+
+        function restartCurrentQuiz() {
+            startQuiz(currentSection);
+        }
+
+        function updateScores() {
+            document.getElementById('scoreCorrect').textContent = scoreCorrect;
+            document.getElementById('scoreWrong').textContent = scoreWrong;
+            const pct = activeQuestions.length ? ((currentIndex) / activeQuestions.length) * 100 : 0;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+        }
+
+        function renderQuestion() {
+            const q = activeQuestions[currentIndex];
+            document.getElementById('currentQNum').textContent = currentIndex + 1;
+            document.getElementById('questionText').innerHTML = q.q;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            const essayContainer = document.getElementById('essayContainer');
+            const explanationBox = document.getElementById('explanationBox');
+            const selfGradeBtns = document.getElementById('selfGradeBtns');
+            const nextBtn = document.getElementById('nextBtn');
+
+            optionsContainer.innerHTML = '';
+            explanationBox.classList.add('hidden');
+            selfGradeBtns.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            document.getElementById('essayInput').value = '';
+            document.getElementById('revealEssayBtn').classList.remove('hidden');
+
+            if (q.type === 'mcq') {
+                document.getElementById('qTypeBadge').textContent = 'اختيار من متعدد';
+                optionsContainer.classList.remove('hidden');
+                essayContainer.classList.add('hidden');
+                const letters = ['أ', 'ب', 'ج', 'د'];
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn w-full text-right p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-400 font-bold text-slate-800 flex items-center gap-3';
+                    btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 text-sm font-extrabold">${letters[idx]}</span><span class="flex-1">${opt}</span>`;
+                    btn.onclick = () => selectOption(idx, btn);
+                    optionsContainer.appendChild(btn);
+                });
+            } else if (q.type === 'tf') {
+                document.getElementById('qTypeBadge').textContent = 'صواب أو خطأ';
+                optionsContainer.classList.remove('hidden');
+                essayContainer.classList.add('hidden');
+                [{ label: 'صواب ✔️', val: true }, { label: 'خطأ ❌', val: false }].forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn w-full text-center p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-400 font-extrabold text-slate-800 text-lg';
+                    btn.innerHTML = item.label;
+                    btn.onclick = () => selectTF(item.val, btn);
+                    optionsContainer.appendChild(btn);
+                });
+            } else {
+                document.getElementById('qTypeBadge').textContent = 'سؤال مقالي / تطبيقي';
+                optionsContainer.classList.add('hidden');
+                essayContainer.classList.remove('hidden');
+            }
+        }
+
+        function selectOption(idx, clickedBtn) {
+            const q = activeQuestions[currentIndex];
+            const buttons = document.querySelectorAll('#optionsContainer button');
+            buttons.forEach((b, i) => {
+                b.disabled = true;
+                b.classList.remove('hover:border-blue-400');
+                if (i === q.answer) {
+                    b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                    b.querySelector('span').classList.replace('bg-slate-100', 'bg-emerald-500');
+                    b.querySelector('span').classList.replace('text-slate-700', 'text-white');
+                }
+            });
+
+            const isCorrect = idx === q.answer;
+            if (!isCorrect) {
+                clickedBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                clickedBtn.querySelector('span').classList.replace('bg-slate-100', 'bg-rose-500');
+                clickedBtn.querySelector('span').classList.replace('text-slate-700', 'text-white');
+                scoreWrong++;
+                mistakes.push({ q: q.q, correct: q.options[q.answer], exp: q.exp });
+            } else {
+                scoreCorrect++;
+            }
+            showExplanation(isCorrect, q.exp);
+            updateScores();
+        }
+
+        function selectTF(val, clickedBtn) {
+            const q = activeQuestions[currentIndex];
+            const buttons = document.querySelectorAll('#optionsContainer button');
+            buttons.forEach((b, i) => {
+                b.disabled = true;
+                const bVal = i === 0;
+                if (bVal === q.answer) {
+                    b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                }
+            });
+
+            const isCorrect = val === q.answer;
+            if (!isCorrect) {
+                clickedBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                scoreWrong++;
+                mistakes.push({ q: q.q, correct: q.answer ? 'صواب' : 'خطأ', exp: q.exp });
+            } else {
+                scoreCorrect++;
+            }
+            showExplanation(isCorrect, q.exp);
+            updateScores();
+        }
+
+        function revealEssayAnswer() {
+            const q = activeQuestions[currentIndex];
+            document.getElementById('revealEssayBtn').classList.add('hidden');
+            const box = document.getElementById('explanationBox');
+            const header = document.getElementById('explanationHeader');
+            const text = document.getElementById('explanationText');
+            box.className = 'rounded-2xl p-4 sm:p-5 border-2 border-indigo-200 bg-indigo-50/70 fade-in space-y-2';
+            header.className = 'flex items-center gap-2 font-extrabold text-base text-indigo-800';
+            header.innerHTML = '📝 الإجابة النموذجية';
+            text.innerHTML = q.modelAnswer;
+            document.getElementById('selfGradeBtns').classList.remove('hidden');
+        }
+
+        function gradeEssay(isCorrect) {
+            const q = activeQuestions[currentIndex];
+            if (isCorrect) {
+                scoreCorrect++;
+            } else {
+                scoreWrong++;
+                mistakes.push({ q: q.q, correct: 'إجابة مقالية', exp: q.modelAnswer });
+            }
+            document.getElementById('selfGradeBtns').classList.add('hidden');
+            document.getElementById('nextBtn').classList.remove('hidden');
+            updateScores();
+        }
+
+        function showExplanation(isCorrect, expText) {
+            const box = document.getElementById('explanationBox');
+            const header = document.getElementById('explanationHeader');
+            const text = document.getElementById('explanationText');
+            if (isCorrect) {
+                box.className = 'rounded-2xl p-4 sm:p-5 border-2 border-emerald-200 bg-emerald-50/80 fade-in space-y-2';
+                header.className = 'flex items-center gap-2 font-extrabold text-base text-emerald-800';
+                header.innerHTML = '✅ إجابة صحيحة! أحسنت';
+            } else {
+                box.className = 'rounded-2xl p-4 sm:p-5 border-2 border-rose-200 bg-rose-50/80 fade-in space-y-2';
+                header.className = 'flex items-center gap-2 font-extrabold text-base text-rose-800';
+                header.innerHTML = '❌ إجابة غير صحيحة';
+            }
+            text.innerHTML = expText;
+            document.getElementById('nextBtn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < activeQuestions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            hideAllViews();
+            document.getElementById('resultsView').classList.remove('hidden');
+            const total = activeQuestions.length;
+            const pct = total ? Math.round((scoreCorrect / total) * 100) : 0;
+
+            document.getElementById('resPercent').textContent = `${pct}%`;
+            document.getElementById('resCorrect').textContent = scoreCorrect;
+            document.getElementById('resWrong').textContent = scoreWrong;
+
+            let emoji = '💪', msg = 'حاول مرة أخرى لمراجعة النقاط الأساسية، بالتوفيق!';
+            if (pct >= 90) { emoji = '🏆'; msg = 'ممتاز جداً! أداء رائع ومستعد تماماً للاختبار.'; }
+            else if (pct >= 75) { emoji = '🌟'; msg = 'جيد جداً! تبقى لك القليل من المراجعة للوصول للعلامة الكاملة.'; }
+            else if (pct >= 50) { emoji = '👍'; msg = 'جيد، يمكنك مراجعة الأسئلة التي أخطأت فيها بالأسفل.'; }
+
+            document.getElementById('resultEmoji').textContent = emoji;
+            document.getElementById('resultMessage').textContent = msg;
+
+            const mistakesSection = document.getElementById('mistakesSection');
+            const mistakesList = document.getElementById('mistakesList');
+            mistakesList.innerHTML = '';
+
+            if (mistakes.length > 0) {
+                mistakesSection.classList.remove('hidden');
+                document.getElementById('mistakesCount').textContent = mistakes.length;
+                mistakes.forEach((m, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'glass-card rounded-2xl p-4 border-r-4 border-r-rose-500 space-y-1.5';
+                    card.innerHTML = `
+                        <div class="font-bold text-slate-900 text-sm sm:text-base">${i + 1}. ${m.q}</div>
+                        <div class="text-xs sm:text-sm font-bold text-emerald-700">الإجابة الصحيحة: ${m.correct}</div>
+                        <div class="text-xs text-slate-600">${m.exp}</div>
+                    `;
+                    mistakesList.appendChild(card);
+                });
+            } else {
+                mistakesSection.classList.add('hidden');
+            }
+        }
+
+        // Start
+        initCounts();
+    </script>
+</body>
+</html>
